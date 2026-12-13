@@ -1,0 +1,1 @@
+{"name":"website","private":true,"scripts":{"dev":"vite --port 3000","build":"vite build --base=./","preview":"vite preview"},"devDependencies":{"vite":"^8.4.2"}}
