@@ -1,3 +1,4 @@
+import {comparison} from './compare.js'
 import {items,categories,series} from './data.js'
 import {grid,link,actions,photo,table,I} from './components.js'
 import {add,state,save} from './commerce.js'
@@ -10,7 +11,10 @@ let timer
 function sync(){
  for(const k of ['fav','compare']){
  const list=state[k].map(find).filter(Boolean)
- if($('#'+k))$('#'+k).innerHTML=!list.length?'<p>Добавьте оборудование из каталога.</p>':k==='fav'?grid(list):table([['Параметр',...list.map(x=>link(x.id,x.name)+actions(x)+'<a href="quote.html?item='+x.id+'">Запросить КП →</a>')],['Категория',...list.map(x=>categories[x.i].name)],['Описание',...list.map(x=>x.desc)],['Для расчёта',...list.map(x=>categories[x.i].fields.join(', '))],...[...new Set(list.flatMap(x=>Object.keys(x.specs||{})))].map(key=>[key,...list.map(x=>x.specs?.[key]??'—')])])
+ if($('#'+k)){
+ if(k==='compare')comparison($('#compare'),list)
+ else $('#fav').innerHTML=list.length?grid(list):'<p>Добавьте оборудование из каталога.</p>'
+ }
  }
  for(const k of ['fav','compare'])for(const b of all('[data-'+k+']'))b.setAttribute('aria-pressed',state[k].includes(b.dataset[k]))
 }
@@ -47,7 +51,7 @@ if($('#branches')){
  function build(nodes){
  return nodes.map(x=>{
  const sub=(children.get(x.id)||[]).filter(y=>!y.specs)
- const a=`<a href="${x.id}.html" ${x===here?'aria-current="page"':path.includes(x)?'class="trail"':''}>${x.name}</a>`
+ const a=`<a href="${x.id}.html" ${x===here?'aria-current="page"':path.includes(x)?'class="trail"':''}>${x.parent?'':photo(x)}<span>${x.name.replace("воздухораспределители","воздухо&shy;распределители")}</span></a>`
  return sub.length?`<details ${path.includes(x)?'open':''}><summary>${a}</summary>${build(sub)}</details>`:a
  }).join('')
  }

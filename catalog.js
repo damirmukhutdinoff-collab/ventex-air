@@ -1,3 +1,4 @@
+import {entryCard} from './showroom.js'
 import {items,categories,models,metrics,units,byId,lineage,summary,kinds} from './data.js'
 import {link,table,actions,photo,I} from './components.js'
 const $=s=>document.querySelector(s)
@@ -19,7 +20,7 @@ export function suggestions(){
  const groups=q?[exact,models.filter(x=>!exact.includes(x)),items.filter(x=>x.parent&&!x.specs&&!exact.includes(x)),categories.filter(x=>!exact.includes(x))]:[[],[],[],categories]
  $('#results').innerHTML=groups.map((group,i)=>{
  const a=group.filter(x=>matches(x,q)).sort((a,b)=>Number(norm(b.name)===norm(q))-Number(norm(a.name)===norm(q)))
- return a.length?'<h3>'+['Точное совпадение','Модели','Серии и группы','Разделы'][i]+' · '+a.length+'</h3><div class="links">'+a.slice(0,12).map(x=>link(x.id,photo({...x,image:x.id.includes('wheel-')?'fan-3.webp':x.image})+'<span>'+x.name+'<small>'+(x.specs?summary(x):kinds[x.kind]+' · '+categories[x.i].name)+'</small></span>')).join('')+'</div>':''
+ return a.length?'<h3>'+['Точное совпадение','Модели','Серии и группы','Разделы'][i]+' · '+a.length+'</h3><div class="links">'+a.slice(0,12).map(x=>link(x.id,photo(x)+'<span>'+x.name+'<small>'+(x.specs?summary(x):kinds[x.kind]+' · '+categories[x.i].name)+'</small></span>')).join('')+'</div>':''
  }).join('')||none
  }
  search.oninput()
@@ -28,7 +29,7 @@ export const recents=()=>JSON.parse(localStorage.getItem('recentItems')||'[]').m
 export function start(sync){
  const here=byId.get(location.pathname.split('/').pop().replace('.html',''))
  if(here?.parent)localStorage.setItem('recentItems',JSON.stringify([here,...recents().filter(x=>x!==here)].slice(0,10).map(x=>x.id)))
- if($('#recent')&&recents().length)$('#recent').innerHTML='<h2>Недавно просмотренные</h2><div class="links">'+recents().map(x=>link(x.id,x.name)).join('')+'</div>'
+ if($('#recent')&&recents().length)$('#recent').innerHTML='<h2>Недавно просмотренные</h2><div class="links">'+recents().map(x=>link(x.id,photo(x)+x.name)).join('')+'</div>'
  if($('#duct'))$('#duct').onsubmit=e=>{
  e.preventDefault()
  const [w,h,l,t]=[...new FormData(e.target).values()]
@@ -43,7 +44,7 @@ export function start(sync){
  const seen=new Map(models.map(x=>[x,metrics(x)]))
  function show(){
  const slice=arr.slice(page*24,page*24+24)
- out.innerHTML=!arr.length?none:rows?table([['Модель','Расход, м³/ч','Давление, Па','Мощность, кВт','Действия'],...slice.map(x=>[link(x.id,x.name),...seen.get(x).slice(0,3).map(v=>v||'—'),actions(x)])]):'<div class="grid">'+slice.map(x=>'<article>'+link(x.id,'<small>'+categories[x.i].name+'</small><h3>'+x.name+'</h3><p>'+summary(x)+'</p>')+actions(x)+'</article>').join('')+'</div>'
+ out.innerHTML=!arr.length?none:rows?table([['Модель','Расход, м³/ч','Давление, Па','Мощность, кВт','Действия'],...slice.map(x=>[link(x.id,photo(x)+x.name,'miniModel'),...seen.get(x).slice(0,3).map(v=>v||'—'),actions(x)])]):'<div class="stockGrid">'+slice.map(entryCard).join('')+'</div>'
  $('#counter').textContent='Найдено моделей и исполнений — '+arr.length
  $('#paging').hidden=arr.length<=24
  $('#back').disabled=page===0;$('#more').disabled=(page+1)*24>=arr.length

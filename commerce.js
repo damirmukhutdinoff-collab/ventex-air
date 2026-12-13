@@ -1,5 +1,5 @@
 import {items,categories} from './data.js'
-import {I,table,link} from './components.js'
+import {I,table,link,photo} from './components.js'
 const $=s=>document.querySelector(s)
 export const state=JSON.parse(localStorage.getItem('ventex1')||'null')||{fav:[],compare:[],lines:[]}
 const lines=state.lines
@@ -20,7 +20,7 @@ const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 if($('#manual')){
  function draw(){
  $("#workbook").disabled=!lines.length
- $('#lines').innerHTML=lines.length?table([[...columns,''],...lines.map(({name,mark,qty,note},i)=>[i+1,esc(name),esc(mark),`<input aria-label="Количество" type="number" min="1" max="99999" value="${qty}" data-q="${i}">`,'шт.',`<input aria-label="Комментарий" value="${esc(note)}" maxlength="240" data-n="${i}">`,`<button aria-label="Удалить" data-del="${i}">${I('Trash2')}</button>`])]):'<p>Добавьте позицию вручную или перейдите в каталог.</p>'
+ $('#lines').innerHTML=lines.length?table([[...columns,''],...lines.map(({id,name,mark,qty,note},i)=>[i+1,items.some(x=>x.id===id)?link(id,photo(items.find(x=>x.id===id))+esc(name),'miniModel'):esc(name),esc(mark),`<input aria-label="Количество" type="number" min="1" max="99999" value="${qty}" data-q="${i}">`,'шт.',`<input aria-label="Комментарий" value="${esc(note)}" maxlength="240" data-n="${i}">`,`<button aria-label="Удалить" data-del="${i}">${I('Trash2')}</button>`])]):'<p>Добавьте позицию вручную или перейдите в каталог.</p>'
  $('#csv').disabled=!lines.length
  save()
  }

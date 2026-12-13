@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import {items,models,series,categories,byId} from './data.js'
+import {picture} from './visuals.js'
 const descriptions=new Set(),titles=new Set(),missing=new Set(),xml=fs.readFileSync('docs/sitemap.xml','utf8')
 const paths=fs.readdirSync('docs').filter(x=>x.endsWith('.html'))
 for(const f of paths){
@@ -13,6 +14,7 @@ for(const f of paths){
  for(const [,p]of html.matchAll(/(?:href|src)="([^"#?]+)/g))if(!p.includes(':')&&!fs.existsSync('docs/'+p))missing.add(p)
  for(const [,json]of html.matchAll(/application\/ld\+json">([^<]+)<\/script>/g))JSON.parse(json)
  const x=byId.get(f.slice(0,-5))
+ if(x?.specs&&!html.includes('id="art"><figure class="photoStage"><img src="assets/'+picture(x)+'"'))throw Error('Нет изображения '+f)
  if(x&&(!xml.includes('/'+f+'</loc>')||x.specs&&!html.includes('"@type":"Product"')))throw Error(f)
 }
 for(const d of JSON.parse(fs.readFileSync('docs/library.json')))if(!d.href.startsWith('https:')&&!fs.existsSync('docs/'+d.href))missing.add(d.href)

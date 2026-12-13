@@ -1,3 +1,4 @@
+import './reel.js'
 window.dataLayer ??= []
 const $=s=>document.querySelector(s)
 const load=()=>import('./app.js')
@@ -16,10 +17,7 @@ for(const b of document.querySelectorAll('[data-panel]'))b.onclick=()=>{
  close()
  if(open){active=b;p.hidden=false;b.setAttribute('aria-expanded','true');p.querySelector('input')?.focus();if(p.id==='search')load()}
 }
-if($('#finder')){
- const finder=$('#finder')
- finder.addEventListener('focusin',load,{once:true})
- new IntersectionObserver(([e],o)=>{if(e.isIntersecting){load();o.disconnect()}},{rootMargin:'300px'}).observe(finder)
+if($('#finder')){load()
 }else if($('.hero')){
  $('#quote').addEventListener('focusin',load,{once:true})
  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){load();o.disconnect()}},{rootMargin:'400px'}).observe($('#quote'))
@@ -45,11 +43,12 @@ document.addEventListener('submit',e=>{setTimeout(counts);if(e.target.id==='calc
 let timer
 document.addEventListener('input',e=>{if(e.target.type==='search'){clearTimeout(timer);timer=setTimeout(()=>track($('#results').textContent.includes('Совпадений нет')||$('#counter')?.textContent.endsWith('— 0')?'search_empty':'search',{length:e.target.value.length}),450)}})
 if($('.enlarge')){
+ $('#art').onclick=()=>$('.enlarge').click()
  $('.enlarge').onclick=()=>{
  const d=document.createElement('dialog')
  d.className='viewer'
  d.innerHTML='<button autofocus>Закрыть</button>'+$('#art').innerHTML
- document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal()
+ document.body.append(d);d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();d.showModal();d.onclick=e=>{if(e.target===d)d.close()}
  }
  if($('.svgSave'))$('.svgSave').onclick=()=>{
  const svg=$('#art svg').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');svg.setAttribute('width',1080);svg.setAttribute('height',735)
