@@ -22,7 +22,7 @@ export const items=[...categories,...tree,...models]
 export const byId=new Map(items.map(x=>[x.id,x]))
 export const children=new Map()
 export const lineage=x=>{const branch=[];while(x.parent){x=byId.get(x.parent);if(!x||branch.includes(x))throw Error('Ошибка дерева');branch.unshift(x)}return branch}
-export const origin=x=>x.source.includes('holtop.com')?'Holtop':x.source.includes('zao-tst')?'Т.С.Т.':x.source.includes('kotel-kv')?'Котёл-КВ':'УкрБудМаш'
+export const origin=x=>x.source.includes('ventarm.ru')?'VentArm · РОВЕН':x.source.includes('holtop.com')?'Holtop':x.source.includes('zao-tst')?'Т.С.Т.':x.source.includes('kotel-kv')?'Котёл-КВ':'УкрБудМаш'
 export const metrics=x=>{
  const e=Object.entries(x.specs||{}),v=r=>e.find(([k])=>r.test(k))?.[1]||''
  let flow=v(/Расход в рабочей|Расход воздуха|[Пп]роизводительность по воздуху/)

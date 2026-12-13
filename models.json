@@ -16298,5 +16298,565 @@
    "Потребляемая мощность, Вт": "4400",
    "Масса нетто, кг": "305"
   }
+ },
+ {
+  "id": "rowen-80-75-10-0-15-0-1000",
+  "parent": "vr-80-75-no-10",
+  "name": "ВР 80-75 №10 · 15 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВР 80-75-10.0/15.0/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-10--1/",
+  "specs": {
+   "Мощность двигателя, кВт": "15",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "50000",
+   "Максимальный напор, Па": "2100",
+   "Установочный диаметр, мм": "1000",
+   "Присоединительный размер, мм": "700x700",
+   "Масса, кг": "416"
+  }
+ },
+ {
+  "id": "rowen-80-75-10-0-18-5-1000",
+  "parent": "vr-80-75-no-10",
+  "name": "ВР 80-75 №10 · 18,5 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВР 80-75-10.0/18.5/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-10--2/",
+  "specs": {
+   "Мощность двигателя, кВт": "18,5",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "55000",
+   "Максимальный напор, Па": "2500",
+   "Установочный диаметр, мм": "1000",
+   "Присоединительный размер, мм": "700x700",
+   "Масса, кг": "382"
+  }
+ },
+ {
+  "id": "rowen-80-75-10-0-22-0-1000",
+  "parent": "vr-80-75-no-10",
+  "name": "ВР 80-75 №10 · 22 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВР 80-75-10.0/22.0/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-10--3/",
+  "specs": {
+   "Мощность двигателя, кВт": "22",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "58000",
+   "Максимальный напор, Па": "2800",
+   "Установочный диаметр, мм": "1000",
+   "Присоединительный размер, мм": "700x700",
+   "Масса, кг": "495"
+  }
+ },
+ {
+  "id": "rowen-80-75-10-0-30-0-1000",
+  "parent": "vr-80-75-no-10",
+  "name": "ВР 80-75 №10 · 30 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВР 80-75-10.0/30.0/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-10--4/",
+  "specs": {
+   "Мощность двигателя, кВт": "30",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "65000",
+   "Максимальный напор, Па": "3300",
+   "Установочный диаметр, мм": "1000",
+   "Присоединительный размер, мм": "700x700",
+   "Масса, кг": "490"
+  }
+ },
+ {
+  "id": "rowen-80-75-10-0-7-5-750",
+  "parent": "vr-80-75-no-10",
+  "name": "ВР 80-75 №10 · 7,5 кВт · 750 об/мин РОВЕН",
+  "sku": "ВР 80-75-10.0/7.5/750",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-10--5/",
+  "specs": {
+   "Мощность двигателя, кВт": "7,5",
+   "Частота вращения, об/мин": "750",
+   "Расход воздуха, м³/ч": "40000",
+   "Максимальный напор, Па": "1400",
+   "Установочный диаметр, мм": "1000",
+   "Присоединительный размер, мм": "700x700",
+   "Масса, кг": "394"
+  }
+ },
+ {
+  "id": "rowen-80-75-10-0-11-0-750",
+  "parent": "vr-80-75-no-10",
+  "name": "ВР 80-75 №10 · 11 кВт · 750 об/мин РОВЕН",
+  "sku": "ВР 80-75-10.0/11.0/750",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-10-0/",
+  "specs": {
+   "Мощность двигателя, кВт": "11",
+   "Частота вращения, об/мин": "750",
+   "Расход воздуха, м³/ч": "45000",
+   "Максимальный напор, Па": "1700",
+   "Установочный диаметр, мм": "1000",
+   "Присоединительный размер, мм": "700x700",
+   "Масса, кг": "414"
+  }
+ },
+ {
+  "id": "rowen-80-75-12-5-22-0-750",
+  "parent": "vr-80-75-no-12-5",
+  "name": "ВР 80-75 №12,5 · 22 кВт · 750 об/мин РОВЕН",
+  "sku": "ВР 80-75-12.5/22.0/750",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-12--1/",
+  "specs": {
+   "Мощность двигателя, кВт": "22",
+   "Частота вращения, об/мин": "750",
+   "Расход воздуха, м³/ч": "79000",
+   "Максимальный напор, Па": "2000",
+   "Установочный диаметр, мм": "1250",
+   "Присоединительный размер, мм": "880x880",
+   "Масса, кг": "777"
+  }
+ },
+ {
+  "id": "rowen-80-75-12-5-30-0-750",
+  "parent": "vr-80-75-no-12-5",
+  "name": "ВР 80-75 №12,5 · 30 кВт · 750 об/мин РОВЕН",
+  "sku": "ВР 80-75-12.5/30.0/750",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-12--2/",
+  "specs": {
+   "Мощность двигателя, кВт": "30",
+   "Частота вращения, об/мин": "750",
+   "Расход воздуха, м³/ч": "85000",
+   "Максимальный напор, Па": "2500",
+   "Установочный диаметр, мм": "1250",
+   "Присоединительный размер, мм": "880x880",
+   "Масса, кг": "834"
+  }
+ },
+ {
+  "id": "rowen-80-75-12-5-18-5-750",
+  "parent": "vr-80-75-no-12-5",
+  "name": "ВР 80-75 №12,5 · 18,5 кВт · 750 об/мин РОВЕН",
+  "sku": "ВР 80-75-12.5/18.5/750",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-12-5/",
+  "specs": {
+   "Мощность двигателя, кВт": "18,5",
+   "Частота вращения, об/мин": "750",
+   "Расход воздуха, м³/ч": "75000",
+   "Максимальный напор, Па": "1800",
+   "Установочный диаметр, мм": "1250",
+   "Присоединительный размер, мм": "880x880",
+   "Масса, кг": "762"
+  }
+ },
+ {
+  "id": "rowen-80-75-2-5-0-12-1500",
+  "parent": "vr-80-75-no-2-5",
+  "name": "ВР 80-75 №2,5 · 0,12 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВР 80-75-2.5/0.12/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-2-5-0/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,12",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "1150",
+   "Максимальный напор, Па": "330",
+   "Установочный диаметр, мм": "250",
+   "Присоединительный размер, мм": "175x175",
+   "Масса, кг": "15"
+  }
+ },
+ {
+  "id": "rowen-80-75-2-5-0-18-1500",
+  "parent": "vr-80-75-no-2-5",
+  "name": "ВР 80-75 №2,5 · 0,18 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВР 80-75-2.5/0.18/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-2-5-1/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,18",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "1250",
+   "Максимальный напор, Па": "450",
+   "Установочный диаметр, мм": "250",
+   "Присоединительный размер, мм": "175x175",
+   "Масса, кг": "14"
+  }
+ },
+ {
+  "id": "rowen-80-75-2-5-0-25-1500",
+  "parent": "vr-80-75-no-2-5",
+  "name": "ВР 80-75 №2,5 · 0,25 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВР 80-75-2.5/0.25/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-2-5-2/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,25",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "1300",
+   "Максимальный напор, Па": "520",
+   "Установочный диаметр, мм": "250",
+   "Присоединительный размер, мм": "175x175",
+   "Масса, кг": "16"
+  }
+ },
+ {
+  "id": "rowen-80-75-2-5-0-55-3000",
+  "parent": "vr-80-75-no-2-5",
+  "name": "ВР 80-75 №2,5 · 0,55 кВт · 3000 об/мин РОВЕН",
+  "sku": "ВР 80-75-2.5/0.55/3000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-2-5-3/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,55",
+   "Частота вращения, об/мин": "3000",
+   "Расход воздуха, м³/ч": "2000",
+   "Максимальный напор, Па": "1000",
+   "Установочный диаметр, мм": "250",
+   "Присоединительный размер, мм": "175x175",
+   "Масса, кг": "19"
+  }
+ },
+ {
+  "id": "rowen-80-75-2-5-0-75-3000",
+  "parent": "vr-80-75-no-2-5",
+  "name": "ВР 80-75 №2,5 · 0,75 кВт · 3000 об/мин РОВЕН",
+  "sku": "ВР 80-75-2.5/0.75/3000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-2-5-4/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,75",
+   "Частота вращения, об/мин": "3000",
+   "Расход воздуха, м³/ч": "2200",
+   "Максимальный напор, Па": "1300",
+   "Установочный диаметр, мм": "250",
+   "Присоединительный размер, мм": "175x175",
+   "Масса, кг": "19"
+  }
+ },
+ {
+  "id": "rowen-80-75-3-15-0-37-1500",
+  "parent": "vr-80-75-no-3-15",
+  "name": "ВР 80-75 №3,15 · 0,37 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВР 80-75-3.15/0.37/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-3-1-1/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,37",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "3100",
+   "Максимальный напор, Па": "800",
+   "Установочный диаметр, мм": "315",
+   "Присоединительный размер, мм": "221x221",
+   "Масса, кг": "26"
+  }
+ },
+ {
+  "id": "rowen-80-75-3-15-1-5-3000",
+  "parent": "vr-80-75-no-3-15",
+  "name": "ВР 80-75 №3,15 · 1,5 кВт · 3000 об/мин РОВЕН",
+  "sku": "ВР 80-75-3.15/1.5/3000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-3-1-2/",
+  "specs": {
+   "Мощность двигателя, кВт": "1,5",
+   "Частота вращения, об/мин": "3000",
+   "Расход воздуха, м³/ч": "5000",
+   "Максимальный напор, Па": "2100",
+   "Установочный диаметр, мм": "315",
+   "Присоединительный размер, мм": "221x221",
+   "Масса, кг": "35.1"
+  }
+ },
+ {
+  "id": "rowen-80-75-3-15-2-2-3000",
+  "parent": "vr-80-75-no-3-15",
+  "name": "ВР 80-75 №3,15 · 2,2 кВт · 3000 об/мин РОВЕН",
+  "sku": "ВР 80-75-3.15/2.2/3000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-3-1-3/",
+  "specs": {
+   "Мощность двигателя, кВт": "2,2",
+   "Частота вращения, об/мин": "3000",
+   "Расход воздуха, м³/ч": "5500",
+   "Максимальный напор, Па": "2800",
+   "Установочный диаметр, мм": "315",
+   "Присоединительный размер, мм": "221x221",
+   "Масса, кг": "39.1"
+  }
+ },
+ {
+  "id": "rowen-80-75-3-15-0-25-1500",
+  "parent": "vr-80-75-no-3-15",
+  "name": "ВР 80-75 №3,15 · 0,25 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВР 80-75-3.15/0.25/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-3-15/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,25",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "2800",
+   "Максимальный напор, Па": "600",
+   "Установочный диаметр, мм": "315",
+   "Присоединительный размер, мм": "221x221",
+   "Масса, кг": "25"
+  }
+ },
+ {
+  "id": "rowen-80-75-4-0-0-37-1000",
+  "parent": "vr-80-75-no-4",
+  "name": "ВР 80-75 №4 · 0,37 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВР 80-75-4.0/0.37/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-4-0-0/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,37",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "4500",
+   "Максимальный напор, Па": "600",
+   "Установочный диаметр, мм": "400",
+   "Присоединительный размер, мм": "280x280",
+   "Масса, кг": "44"
+  }
+ },
+ {
+  "id": "rowen-80-75-4-0-0-75-1500",
+  "parent": "vr-80-75-no-4",
+  "name": "ВР 80-75 №4 · 0,75 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВР 80-75-4.0/0.75/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-4-0-1/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,75",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "5500",
+   "Максимальный напор, Па": "1000",
+   "Установочный диаметр, мм": "400",
+   "Присоединительный размер, мм": "280x280",
+   "Масса, кг": "44"
+  }
+ },
+ {
+  "id": "rowen-80-75-4-0-1-1-1500",
+  "parent": "vr-80-75-no-4",
+  "name": "ВР 80-75 №4 · 1,1 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВР 80-75-4.0/1.1/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-4-0-2/",
+  "specs": {
+   "Мощность двигателя, кВт": "1,1",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "6200",
+   "Максимальный напор, Па": "1300",
+   "Установочный диаметр, мм": "400",
+   "Присоединительный размер, мм": "280x280",
+   "Масса, кг": "48.4"
+  }
+ },
+ {
+  "id": "rowen-80-75-4-0-5-5-3000",
+  "parent": "vr-80-75-no-4",
+  "name": "ВР 80-75 №4 · 5,5 кВт · 3000 об/мин РОВЕН",
+  "sku": "ВР 80-75-4.0/5.5/3000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-4-0-5/",
+  "specs": {
+   "Мощность двигателя, кВт": "5,5",
+   "Частота вращения, об/мин": "3000",
+   "Расход воздуха, м³/ч": "10200",
+   "Максимальный напор, Па": "3500",
+   "Установочный диаметр, мм": "400",
+   "Присоединительный размер, мм": "280x280",
+   "Масса, кг": "69.2"
+  }
+ },
+ {
+  "id": "rowen-80-75-5-0-0-55-1000",
+  "parent": "vr-80-75-no-5",
+  "name": "ВР 80-75 №5 · 0,55 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВР 80-75-5.0/0.55/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-5-0-0/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,55",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "6800",
+   "Максимальный напор, Па": "500",
+   "Установочный диаметр, мм": "500",
+   "Присоединительный размер, мм": "350x350",
+   "Масса, кг": "66.6"
+  }
+ },
+ {
+  "id": "rowen-80-75-5-0-0-75-1000",
+  "parent": "vr-80-75-no-5",
+  "name": "ВР 80-75 №5 · 0,75 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВР 80-75-5.0/0.75/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-5-0-1/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,75",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "7200",
+   "Максимальный напор, Па": "550",
+   "Установочный диаметр, мм": "500",
+   "Присоединительный размер, мм": "350x350",
+   "Масса, кг": "70"
+  }
+ },
+ {
+  "id": "rowen-80-75-5-0-2-2-1500",
+  "parent": "vr-80-75-no-5",
+  "name": "ВР 80-75 №5 · 2,2 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВР 80-75-5.0/2.2/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-5-0-2/",
+  "specs": {
+   "Мощность двигателя, кВт": "2,2",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "10200",
+   "Максимальный напор, Па": "1500",
+   "Установочный диаметр, мм": "500",
+   "Присоединительный размер, мм": "350x350",
+   "Масса, кг": "87.3"
+  }
+ },
+ {
+  "id": "rowen-80-75-5-0-3-0-1500",
+  "parent": "vr-80-75-no-5",
+  "name": "ВР 80-75 №5 · 3 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВР 80-75-5.0/3.0/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-5-0-3/",
+  "specs": {
+   "Мощность двигателя, кВт": "3",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "10500",
+   "Максимальный напор, Па": "1800",
+   "Установочный диаметр, мм": "500",
+   "Присоединительный размер, мм": "350x350",
+   "Масса, кг": "88.3"
+  }
+ },
+ {
+  "id": "rowen-80-75-6-3-2-2-1000",
+  "parent": "vr-80-75-no-6-3",
+  "name": "ВР 80-75 №6,3 · 2,2 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВР 80-75-6.3/2.2/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-6-3-2/",
+  "specs": {
+   "Мощность двигателя, кВт": "2,2",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "15000",
+   "Максимальный напор, Па": "1200",
+   "Установочный диаметр, мм": "630",
+   "Присоединительный размер, мм": "441x441",
+   "Масса, кг": "120"
+  }
+ },
+ {
+  "id": "rowen-80-75-6-3-3-0-1000",
+  "parent": "vr-80-75-no-6-3",
+  "name": "ВР 80-75 №6,3 · 3 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВР 80-75-6.3/3.0/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-6-3-3/",
+  "specs": {
+   "Мощность двигателя, кВт": "3",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "17000",
+   "Максимальный напор, Па": "1500",
+   "Установочный диаметр, мм": "630",
+   "Присоединительный размер, мм": "441x441",
+   "Масса, кг": "135"
+  }
+ },
+ {
+  "id": "rowen-80-75-6-3-5-5-1500",
+  "parent": "vr-80-75-no-6-3",
+  "name": "ВР 80-75 №6,3 · 5,5 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВР 80-75-6.3/5.5/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-6-3-5/",
+  "specs": {
+   "Мощность двигателя, кВт": "5,5",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "20000",
+   "Максимальный напор, Па": "2000",
+   "Установочный диаметр, мм": "630",
+   "Присоединительный размер, мм": "441x441",
+   "Масса, кг": "140"
+  }
+ },
+ {
+  "id": "rowen-80-75-6-3-7-5-1500",
+  "parent": "vr-80-75-no-6-3",
+  "name": "ВР 80-75 №6,3 · 7,5 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВР 80-75-6.3/7.5/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-6-3-7/",
+  "specs": {
+   "Мощность двигателя, кВт": "7,5",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "21500",
+   "Максимальный напор, Па": "2500",
+   "Установочный диаметр, мм": "630",
+   "Присоединительный размер, мм": "441x441",
+   "Масса, кг": "162.5"
+  }
+ },
+ {
+  "id": "rowen-80-75-8-0-11-0-1000",
+  "parent": "vr-80-75-no-8",
+  "name": "ВР 80-75 №8 · 11 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВР 80-75-8.0/11.0/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-8-0-1/",
+  "specs": {
+   "Мощность двигателя, кВт": "11",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "35000",
+   "Максимальный напор, Па": "2500",
+   "Установочный диаметр, мм": "800",
+   "Присоединительный размер, мм": "560x560",
+   "Масса, кг": "278"
+  }
+ },
+ {
+  "id": "rowen-80-75-8-0-18-5-1500",
+  "parent": "vr-80-75-no-8",
+  "name": "ВР 80-75 №8 · 18,5 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВР 80-75-8.0/18.5/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-8-0-2/",
+  "specs": {
+   "Мощность двигателя, кВт": "18,5",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "40000",
+   "Максимальный напор, Па": "3200",
+   "Установочный диаметр, мм": "800",
+   "Присоединительный размер, мм": "560x560",
+   "Масса, кг": "294"
+  }
+ },
+ {
+  "id": "rowen-80-75-8-0-22-0-1500",
+  "parent": "vr-80-75-no-8",
+  "name": "ВР 80-75 №8 · 22 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВР 80-75-8.0/22.0/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-8-0-3/",
+  "specs": {
+   "Мощность двигателя, кВт": "22",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "42000",
+   "Максимальный напор, Па": "3500",
+   "Установочный диаметр, мм": "800",
+   "Присоединительный размер, мм": "560x560",
+   "Масса, кг": "319"
+  }
+ },
+ {
+  "id": "rowen-80-75-8-0-5-5-1000",
+  "parent": "vr-80-75-no-8",
+  "name": "ВР 80-75 №8 · 5,5 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВР 80-75-8.0/5.5/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-8-0-5/",
+  "specs": {
+   "Мощность двигателя, кВт": "5,5",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "28000",
+   "Максимальный напор, Па": "1500",
+   "Установочный диаметр, мм": "800",
+   "Присоединительный размер, мм": "560x560",
+   "Масса, кг": "215"
+  }
+ },
+ {
+  "id": "rowen-80-75-8-0-7-5-1000",
+  "parent": "vr-80-75-no-8",
+  "name": "ВР 80-75 №8 · 7,5 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВР 80-75-8.0/7.5/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-nizkogo-davleniya/ventilyator-radialnyj-nizkogo-davleniya-roven-vr-80-75-8-0-7/",
+  "specs": {
+   "Мощность двигателя, кВт": "7,5",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "30000",
+   "Максимальный напор, Па": "1800",
+   "Установочный диаметр, мм": "800",
+   "Присоединительный размер, мм": "560x560",
+   "Масса, кг": "232"
+  }
  }
 ]

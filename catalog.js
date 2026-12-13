@@ -1,7 +1,7 @@
 import {items,categories,models,metrics,units,byId,lineage,summary,kinds} from './data.js'
 import {link,table,actions,photo,I} from './components.js'
 const $=s=>document.querySelector(s)
-export const norm=v=>String(v).toLowerCase().replace(/ё/g,'е').replace(/×/g,'х').replace(/ts/g,'ц').replace(/[a-z]/g,l=>'абцдефгхийклмнопкрстуввхыз'['abcdefghijklmnopqrstuvwxyz'.indexOf(l)]).replace(/[^а-я0-9]/g,'')
+export const norm=v=>String(v).toLowerCase().replace(/(\d)[.,]0(?=\s*$)/,'$1').replace(/^дымосос\s+/,'').replace(/ё/g,'е').replace(/×/g,'х').replace(/ts/g,'ц').replace(/[a-z]/g,l=>'абцдефгхийклмнопкрстуввхыз'['abcdefghijklmnopqrstuvwxyz'.indexOf(l)]).replace(/[^а-я0-9]/g,'')
 const map=new Map()
 export function matches(x,v){
  if(!v.trim())return true
@@ -15,10 +15,11 @@ export function suggestions(){
  const search=$('#search input')
  search.oninput=()=>{
  const q=search.value.trim()
- const groups=q?[models,items.filter(x=>x.parent&&!x.specs),categories]:[[],[],categories]
+ const exact=items.filter(x=>norm(x.name)===norm(q)||x.sku&&norm(x.sku)===norm(q))
+ const groups=q?[exact,models.filter(x=>!exact.includes(x)),items.filter(x=>x.parent&&!x.specs&&!exact.includes(x)),categories.filter(x=>!exact.includes(x))]:[[],[],[],categories]
  $('#results').innerHTML=groups.map((group,i)=>{
  const a=group.filter(x=>matches(x,q)).sort((a,b)=>Number(norm(b.name)===norm(q))-Number(norm(a.name)===norm(q)))
- return a.length?'<h3>'+['Модели','Серии и группы','Разделы'][i]+' · '+a.length+'</h3><div class="links">'+a.slice(0,12).map(x=>link(x.id,(x.kind==='category'?photo(x):'')+x.name)).join('')+'</div>':''
+ return a.length?'<h3>'+['Точное совпадение','Модели','Серии и группы','Разделы'][i]+' · '+a.length+'</h3><div class="links">'+a.slice(0,12).map(x=>link(x.id,(x.kind==='category'?photo(x):'')+x.name)).join('')+'</div>':''
  }).join('')||none
  }
  search.oninput()
@@ -51,6 +52,9 @@ export function start(sync){
  }
  function filter(){
  page=0
+ let hit=$('#direct')
+ if(!hit){hit=document.createElement('div');hit.id='direct';form.after(hit)}
+ hit.innerHTML=q.value?items.filter(x=>norm(x.name)===norm(q.value)).map(x=>link(x.id,x.name+' →','btn')).join(''):''
  const tests=[...form.querySelectorAll('[data-metric]')].filter(el=>el.value)
  const branch=byId.get(cat.value)
  const sub=$('#series').value,size=$('#size').value

@@ -4,13 +4,15 @@ const arrow=I('ArrowRight')
 const go=(id,l,c='')=>a(id,l+arrow,'btn '+c)
 export function top(brand,tel){
 const tools=[['compare','ChartNoAxesColumn','Сравнение'],['fav','Heart','Избранное'],['spec','ClipboardList','Спецификация']]
-const links=['production','engineering','documents','about','contacts'].map(k=>a(k,{about:'О компании',documents:'Документация'}[k]||menu[k])).join('')
-return `<a href="#content" class="skip">К содержанию</a><header><div class="strip"><div class="wrap"><span>${I('MapPin')} Алматы, ул. Емцова, 26А</span><div>${a('delivery','Доставка и оплата')}${a('dealers','Дилерам')}<a href="https://wa.me/77066044136">WhatsApp</a>${tel}</div></div></div>
-<div class="wrap row">${brand}<button class="catalog" data-panel="mega" aria-controls="mega" aria-expanded="false">${I('LayoutGrid')} Каталог</button><nav>${links}</nav>
-<div class="utilities"><button data-panel="search" aria-label="Поиск" aria-controls="search" aria-expanded="false">${I('Search')}</button>${tools.map(([k,i,l])=>`<a href="${k}.html" title="${l}" aria-label="${l}">${I(i)}<b data-count="${k}" hidden></b></a>`).join('')}</div>
+const links=['production','engineering','documents','export','about','contacts'].map(k=>a(k,{about:'О компании',documents:'Документация'}[k]||menu[k])).join('')
+return `<a href="#content" class="skip">К содержанию</a><header><div class="strip"><div class="wrap"><span>${I('MapPin')} Алматы, ул. Емцова, 26А</span><div>${a('dealers','Дилерам')}${a('export','Экспорт')}${a('delivery','Доставка')}${tel}</div></div></div>
+<div class="wrap row">${brand}<div id="search">${I('Search')}<input type="search" aria-label="Поиск по каталогу" placeholder="Поиск по модели, артикулу…" aria-controls="results"><div id="results" hidden></div></div>
+<div class="utilities">${tools.map(([k,i,l])=>`<a href="${k}.html" title="${l}" aria-label="${l}">${I(i)}<b data-count="${k}" hidden></b></a>`).join('')}</div>
 ${a('quote','Запросить КП','btn')}<button class="mobile" data-panel="mega" aria-label="Меню" aria-controls="mega" aria-expanded="false">${I('Menu')}</button></div>
+<div class="wrap navrow"><button class="catalog" data-panel="mega" aria-controls="mega" aria-expanded="false">${I('LayoutGrid')} Каталог</button><nav>${links}</nav>
+</div>
 <div id="mega" hidden><div class="wrap"><div class="menu-top">${go('catalog','Весь каталог')}${a('custom','Изготовление по чертежам')}${a('parts','Запасные части')}${a('quote','Запросить КП')}</div><div class="mobile-links">${links}${tools.map(([k,i,l])=>a(k,l)).join('')}</div><div class="links">${cats.map(x=>a(x.id,photo(x)+x.name)).join('')}</div>${a('recent','Недавно просмотренные')}</div></div>
-<div id="search" hidden><div class="wrap"><input type="search" placeholder="Название, серия, артикул или параметр" aria-label="Поиск по каталогу"><div id="results"></div></div></div></header>`}
+</header>`}
 const points=[['Factory','Собственное производство','Калориферы в Алматы','production'],['DraftingCompass','По вашим чертежам','Нестандартные исполнения','custom'],['Calculator','Инженерный подбор','Расчёт по параметрам','engineering'],['Truck','Комплексные поставки','Казахстан и страны СНГ','delivery']]
 const section=(k,h)=>`<div class="kicker">${k}</div><h2>${h}</h2>`
 export const headline='Казахстанский завод вентиляционного и теплообменного оборудования'

@@ -39,3 +39,23 @@ if($('#type')){
 }
 start(sync)
 document.querySelector('.print')?.addEventListener('click',()=>window.print())
+
+import {children,byId,lineage} from './data.js'
+if($('#branches')){
+ const here=byId.get(location.pathname.split('/').pop().replace('.html',''))
+ const path=here?[...lineage(here),here]:[]
+ function build(nodes){
+ return nodes.map(x=>{
+ const sub=(children.get(x.id)||[]).filter(y=>!y.specs)
+ const a=`<a href="${x.id}.html" ${x===here?'aria-current="page"':path.includes(x)?'class="trail"':''}>${x.name}</a>`
+ return sub.length?`<details ${path.includes(x)?'open':''}><summary>${a}</summary>${build(sub)}</details>`:a
+ }).join('')
+ }
+ $('#branches').innerHTML=build(categories)
+ const desktop=matchMedia('(min-width:1050px)')
+ function resizeTree(){$('.tree').open=desktop.matches}
+ desktop.onchange=resizeTree;resizeTree()
+ const current=here
+ const end=all('#branches [aria-current],#branches .trail').at(-1)
+ if(current&&end&&desktop.matches) $('.tree').scrollTop=Math.max(0,end.getBoundingClientRect().top-420)
+}

@@ -22,7 +22,7 @@ for x in json.load(open('models.json')):
  c.setStrokeColor('#d8e0e6');c.line(32,y+14,560,y+14)
  size=min(10,405*10/fm.stringWidth(x['name'],'D',10))
  label(32,y,x['name'],size,'#1b5275')
- label(448,y,{'zao-tst.ru':'Т.С.Т.','ventzavod.com':'УкрБудМаш','www.kotel-kv.ru':'Котёл-КВ','www.holtop.com':'Holtop'}[x['source'].split('/')[2]],9)
+ label(448,y,{'ventarm.ru':'VentArm','zao-tst.ru':'Т.С.Т.','ventzavod.com':'УкрБудМаш','www.kotel-kv.ru':'Котёл-КВ','www.holtop.com':'Holtop'}[x['source'].split('/')[2]],9)
  c.linkURL('https://damirmukhutdinoff-collab.github.io/ventex-air/'+x['id']+'.html',(32,y-4,438,y+12))
  c.linkURL(x['source'],(448,y-4,563,y+12))
  y-=19

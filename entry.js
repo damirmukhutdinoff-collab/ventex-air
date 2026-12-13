@@ -2,7 +2,13 @@ window.dataLayer ??= []
 const $=s=>document.querySelector(s)
 const load=()=>import('./app.js')
 let active
-function close(){for(const b of document.querySelectorAll('[data-panel]')){b.setAttribute('aria-expanded','false');$('#'+b.dataset.panel).hidden=true}}
+const input=$('#search input'),results=$('#results')
+input.onfocus=()=>{close();results.hidden=false;load()}
+input.addEventListener('input',()=>{results.hidden=false})
+input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();load().then(()=>results.querySelector('a')?.click())}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){results.hidden=true;input.blur()}})
+document.addEventListener('click',e=>{if(!e.target.closest('#search'))results.hidden=true})
+function close(){results.hidden=true;for(const b of document.querySelectorAll('[data-panel]')){b.setAttribute('aria-expanded','false');$('#'+b.dataset.panel).hidden=true}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){close();active.focus();active=null}})
 document.addEventListener('click',e=>{if(!e.target.closest('header')){close();active=null}})
 for(const b of document.querySelectorAll('[data-panel]'))b.onclick=()=>{
@@ -66,3 +72,10 @@ if($('#doc')){
  render()
  }else $('#docs').textContent='Библиотека недоступна. Обновите страницу или запросите документ у инженера.'
 }
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-view]')
+ if(!btn)return
+ const fig=btn.closest('figure'),pic=fig.querySelector('img')
+ pic.src=btn.dataset.view;pic.alt=btn.title
+ for(const b of fig.querySelectorAll('button'))b.setAttribute('aria-pressed',b===btn)
+})
