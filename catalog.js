@@ -2,8 +2,10 @@ import {items,categories,models,metrics,units,byId,lineage,summary,kinds} from '
 import {link,table,actions,photo,I} from './components.js'
 const $=s=>document.querySelector(s)
 export const norm=v=>String(v).toLowerCase().replace(/ё/g,'е').replace(/×/g,'х').replace(/ts/g,'ц').replace(/[a-z]/g,l=>'абцдефгхийклмнопкрстуввхыз'['abcdefghijklmnopqrstuvwxyz'.indexOf(l)]).replace(/[^а-я0-9]/g,'')
-const map=new Map(items.map(x=>[x,[x.name,x.id,x.desc,x.sku,...Object.entries(x.specs||{}).map(pair=>pair.join(' '))].map(norm)]))
+const map=new Map()
 export function matches(x,v){
+ if(!v.trim())return true
+ if(!map.has(x))map.set(x,[x.name,x.id,x.desc,x.sku||'',...Object.entries(x.specs||{}).map(pair=>pair.join(' '))].map(norm))
  const key=norm(v.replace(/купить|черт[её]ж|характеристики|радиальный вентилятор|вентилятор |дымосос |калорифер /gi,'').trim())||norm(v)
  if(x.kind==='model'&&norm(x.name).includes(key))return true
  return map.get(x).some(part=>part.includes(key))||norm(x.name).replace(/^.*?№/,'')===key||x.kind==='series'&&key.startsWith(norm(x.name))&&/^\d+$/.test(key.slice(norm(x.name).length))
@@ -51,7 +53,9 @@ export function start(sync){
  page=0
  const tests=[...form.querySelectorAll('[data-metric]')].filter(el=>el.value)
  const branch=byId.get(cat.value)
- arr=models.filter(x=>(!branch||x.i===branch.i)&&matches(x,q.value)&&tests.every(el=>{
+ const sub=$('#series').value,size=$('#size').value
+ if(branch||sub||size){$('#advanced').classList.add('open');$('#filterButton').setAttribute('aria-expanded','true')}
+ arr=models.filter(x=>(!branch||x.i===branch.i)&&(!sub||lineage(x).some(t=>t.id===sub))&&(!size||x.id===size||x.parent===size)&&matches(x,q.value)&&tests.every(el=>{
  const v=seen.get(x)[+el.dataset.metric]
  if(!v)return false
  if(el.dataset.metric==='5')return v===el.value
@@ -62,7 +66,16 @@ export function start(sync){
  else if(sort.value!=='')arr.sort((a,b)=>(parseFloat(seen.get(a)[+sort.value].replace(',','.'))||Infinity)-(parseFloat(seen.get(b)[+sort.value].replace(',','.'))||Infinity))
  show()
  }
- form.oninput=filter;form.onsubmit=e=>e.preventDefault();form.onreset=()=>setTimeout(filter)
+ const ser=$('#series'),size=$('#size')
+ function fillSizes(){
+ const branch=byId.get(cat.value)
+ for(const o of ser.options)o.hidden=!!(o.value&&branch&&byId.get(o.value).i!==branch.i)
+ const list=items.filter(t=>(t.kind==='size'&&t.count||t.specs&&byId.get(t.parent).kind!=='size')&&(!branch||t.i===branch.i)&&(!ser.value||lineage(t).some(x=>x.id===ser.value)))
+ size.replaceChildren(new Option('Все типоразмеры',''),...list.map(t=>new Option(t.name,t.id)))
+ }
+ fillSizes()
+ $('#filterButton').onclick=()=>$('#filterButton').setAttribute('aria-expanded',$('#advanced').classList.toggle('open'))
+ form.oninput=e=>{if(e.target===cat)ser.value='';if([cat,ser].includes(e.target))fillSizes();filter()};form.onsubmit=e=>e.preventDefault();form.onreset=()=>setTimeout(()=>{fillSizes();filter()})
  b.onclick=()=>{rows=!rows;b.innerHTML=rows?'Карточки':'Таблица';show()}
  for(const id of ['back','more'])$('#'+id).onclick=()=>{page+=id==='back'?-1:1;show();$('#counter').scrollIntoView()}
  filter()

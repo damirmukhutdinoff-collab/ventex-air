@@ -4,26 +4,8 @@ import {add,state,save} from './commerce.js'
 import './engineering.js'
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 const find=id=>items.find(x=>x.id===id)
-function close(){for(let p of ['mega','search'])$('#'+p).hidden=true}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close()})
-document.addEventListener('click',e=>{if(!e.target.closest('header'))close()})
-for(const b of all('[data-panel]'))b.onclick=()=>{
- const p=$('#'+b.dataset.panel),open=p.hidden
- close()
- if(open){p.hidden=false;p.querySelector('input')?.focus()}
-}
 import {norm,matches,suggestions,start} from './catalog.js'
 suggestions()
-if($('#next')){
- let pos=0
- for(const id of ['prev','next'])$('#'+id).onclick=()=>{
- pos=(pos+(id==='next'?1:2))%3
- const x=categories[pos],img=$('.visual img')
- img.src='assets/'+(pos?pos:'hero')+'.webp';img.alt=x.name+' · визуализация'
- $('.slider a').href=x.id+'.html';$('.slider a').innerHTML=x.name+I('ArrowUpRight')
- $('.slider b').textContent='0'+(pos+1);$('progress').value=pos+1
- }
-}
 let timer
 function sync(){
  for(const k of ['fav','compare']){
@@ -56,13 +38,4 @@ if($('#type')){
  s.onchange=()=>a.href=base+'&type='+encodeURIComponent(s.value);s.onchange()
 }
 start(sync)
-if($('#doc'))$('#doc').oninput=$('#ds').onchange=$('#kind').onchange=()=>{
- let count=0
- all('#docs a').forEach((a,i)=>{
- const general=i===categories.length
- a.hidden=!!($('#kind').value&&!a.textContent.includes($('#kind').value))||(!general&&!!(i&&$('#ds').value))||!(norm(a.textContent).includes(norm($('#doc').value))||(!general&&[categories[i],...series.filter(x=>x.i===i)].some(x=>matches(x,$('#doc').value))))
- if(!a.hidden)count++
- })
- $('output').textContent=count?'':'Документы не найдены'
-}
 document.querySelector('.print')?.addEventListener('click',()=>window.print())

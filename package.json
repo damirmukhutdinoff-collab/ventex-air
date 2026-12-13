@@ -1,1 +1,1 @@
-{"name":"ventex-air","private":true,"type":"module","scripts":{"build":"node build.js","sheets":"python3 sheets.py","check":"node check.js","dev":"npm run build && python3 -m http.server 3000 -d docs","preview":"python3 -m http.server 3000 -d docs"}}
+{"name":"ventex-air","private":true,"type":"module","scripts":{"build":"node build.js","sheets":"python3 sheets.py","check":"node check.js","dev":"npm run build && python3 -m http.server 3000 -d docs","preview":"python3 -m http.server 3000 -d docs"},"devDependencies":{"esbuild":"^0.28.2"}}

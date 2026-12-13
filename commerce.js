@@ -19,6 +19,7 @@ const data=()=>lines.map((l,i)=>[i+1,l.name,l.mark,l.qty,'шт.',l.note])
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 if($('#manual')){
  function draw(){
+ $("#workbook").disabled=!lines.length
  $('#lines').innerHTML=lines.length?table([[...columns,''],...lines.map(({name,mark,qty,note},i)=>[i+1,esc(name),esc(mark),`<input aria-label="Количество" type="number" min="1" max="99999" value="${qty}" data-q="${i}">`,'шт.',`<input aria-label="Комментарий" value="${esc(note)}" maxlength="240" data-n="${i}">`,`<button aria-label="Удалить" data-del="${i}">${I('Trash2')}</button>`])]):'<p>Добавьте позицию вручную или перейдите в каталог.</p>'
  $('#csv').disabled=!lines.length
  save()
@@ -47,15 +48,47 @@ if(form){
  const params=new URLSearchParams(location.search),item=items.find(x=>x.id===params.get('item'))
  if(item)form.elements['Оборудование'].value=[item.kind==='group'||item.kind==='part'?items.find(y=>y.id===item.parent).name+' · '+item.name:item.name,params.get('type')].filter(Boolean).join(' · ')
  form.querySelector('textarea').value=(params.get('calc')||'').slice(0,1200)
- form.onsubmit=e=>{
- e.preventDefault()
- const entries=[...new FormData(form)].filter(([k,v])=>v.trim()&&(k!=='Количество'||form.elements['Оборудование'].value.trim()))
- const err=m=>form.querySelector('output').textContent=m
- if(!form.elements['Контактное лицо'].value.trim()||!(/^\d{7,15}$/.test(form.elements['Телефон'].value.replace(/\D/g,''))))return err('Проверьте имя и номер телефона.')
- if(!lines.length&&!form.elements['Оборудование'].value.trim()&&!form.querySelector('textarea').value.trim())return err('Укажите оборудование или опишите задачу.')
- const msg=['Прошу подготовить КП',...entries.map(pair=>pair.join(': ')),...data().map(row=>row.join(' | '))].join('\n')
- const href='https://wa.me/77066044136?text='+encodeURIComponent(msg)
- if(href.length>8000)return err('Сообщение слишком длинное. Скачайте CSV и приложите его в чате WhatsApp по ссылке внизу страницы.')
- location.assign(href)
+const f=$('#files'),feedback=$('#fileState')
+let validated=[],revision=0
+if(params.get('calc')||location.pathname.endsWith('/custom.html'))$('#extended').open=true
+f.onchange=async()=>{
+ const version=++revision,files=[...f.files]
+ validated=[];$('#share').hidden=true
+ const reject=t=>{feedback.textContent=t;f.value=''}
+ if(files.length>5||files.reduce((n,x)=>n+x.size,0)>20*1024**2)return reject('Лимит — пять файлов общим размером до 20 МБ.')
+ for(const file of files){
+ const ext=file.name.toLowerCase().split('.').pop()
+ const signatures={pdf:/^%PDF-/,dwg:/^AC10\d\d/,dxf:/^(?:AutoCAD Binary DXF|\s*0\s+SECTION)/i,jpg:/^\xff\xd8\xff/,jpeg:/^\xff\xd8\xff/,png:/^\x89PNG\r\n/,xlsx:/^PK\x03\x04/,docx:/^PK\x03\x04/}
+ const head=String.fromCharCode(...new Uint8Array(await file.slice(0,80).arrayBuffer()))
+ if(revision!==version)return
+ if(!Object.hasOwn(signatures,ext)||!signatures[ext].test(head))return reject('Проверьте содержимое и формат файла '+file.name)
  }
+ validated=files
+ const can=files.length&&navigator.share&&navigator.canShare?.({files})
+ $('#share').hidden=!can
+ feedback.textContent=files.length?(can?'Выберите «Поделиться с файлами» и проверьте получателя +7 706 604 41 36.':'На этом устройстве файлы нужно прикрепить в чате вручную.'):''
+}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const entries=[...new FormData(form)].filter(([k,v])=>k&&typeof v==='string'&&v.trim()&&(k!=='Количество'||form.elements['Оборудование'].value.trim()))
+ const err=m=>form.querySelector('output').textContent=m
+ if(!form.elements['Контактное лицо'].value.trim()||!(/^\+?[\d ()-]+$/.test(form.elements['Телефон'].value)&&/^\d{7,15}$/.test(form.elements['Телефон'].value.replace(/\D/g,''))))return err('Проверьте имя и номер телефона.')
+ if(!lines.length&&!form.elements['Оборудование'].value.trim()&&!form.querySelector('textarea').value.trim()&&!validated.length)return err('Укажите оборудование или опишите задачу.')
+ if(validated.length!==f.files.length)return err('Дождитесь проверки выбранных файлов.')
+ const msg=['Прошу подготовить КП',...entries.map(pair=>pair.join(': ')),...data().map(row=>row.join(' | ')),...validated.map(x=>'Файл для передачи: '+x.name)].join('\n')
+ if(e.submitter?.id==='share'){
+ try{await navigator.share({text:msg,files:validated});window.dataLayer.push({event:'share_sheet_closed'})}
+ catch{err('Передача отменена или недоступна. Прикрепите файлы вручную в чате.')}
+ return
+ }
+ const href='https://wa.me/77066044136?text='+encodeURIComponent(msg)
+ if(href.length>8000)return err('Слишком длинное сообщение. Скачайте спецификацию в разделе «Спецификация» и приложите её в WhatsApp через ссылку в шапке.')
+ window.dataLayer.push({event:'whatsapp_draft',files:validated.length})
+ location.assign(href)
+}
+}
+if($('#workbook'))$('#workbook').onclick=async()=>{
+ if(!lines.length)return
+ const {workbook}=await import('./exports.js')
+ await workbook([columns,...data()])
 }
