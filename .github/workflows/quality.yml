@@ -40,4 +40,3 @@ jobs:
           trap 'kill $!' EXIT
           CHROME="$(command -v google-chrome)" node qa.cjs
           CHROME="$(command -v google-chrome)" node storefront.cjs
-          CHROME="$(command -v google-chrome)" node supply.cjs

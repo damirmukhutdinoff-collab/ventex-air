@@ -9,10 +9,11 @@ export const slides=`<div class="hero theatre" role="region" aria-label="Пре�
 <img alt="" src="assets/winter.webp" fetchpriority="high">
 <div class="wrap"><div class="eyeline">Новогоднее предложение</div><h2>Скидка <em>5%</em> или <em>6%</em><br>на оборудование</h2><p>До 31 декабря 2026 года. Размер скидки согласуем при расчёте вашей заявки.</p><a class="btn" href="quote.html?calc=${offer}">Запросить скидку</a></div></div>
 <div class="scene blower" inert><img src="assets/bluefan.webp" alt="">
-<div class="wrap"><div class="eyeline">Промышленная вентиляция</div><h2>Вентиляторы для<br>вашей сети</h2><p>Найдите вентилятор по маркировке или укажите расход воздуха и давление для подбора.</p>${a('fans-radial-nye','Выбрать вентилятор','btn')}</div></div>
+<div class="wrap"><div class="eyeline">Промышленная вентиляция</div><h2>Вентилятор<br>на замену</h2><p>Знаете маркировку? Найдите свой типоразмер и сравните варианты двигателя.</p>${a('fans-radial-nye','Выбрать вентилятор','btn')}</div></div>
 <div class="scene plantview" inert><img src="assets/industrial.webp" alt="">
 <div class="wrap"><div class="eyeline">Собственное производство · Алматы</div><h2>Калориферы<br>по вашим размерам</h2><p>Пришлите чертёж или фото шильдика. Проверим размеры рамы, патрубки и параметры теплоносителя.</p>${a('custom','Передать чертёж','btn')}</div></div>
-<div class="wrap reel"><button class="motion" aria-label="Пауза"></button>${['Новогодняя скидка','Вентиляторы','Калориферы'].map((x,i)=>`<button data-frame="${i}" aria-label="${x}" aria-current="${i===0}"></button>`).join('')}<span class="position"></span><span class="legend">Визуализация оборудования</span></div></div>`
+<div class="scene bulk" inert><img src="assets/hero.webp" alt=""><div class="wrap"><div class="eyeline">Для монтажных организаций</div><h2>Весь объект<br>в одном КП</h2><p>Пришлите ведомость оборудования. Уточним цены на партию и сроки доставки в ваш город.</p><a class="btn" href="wholesale.html">Рассчитать партию</a></div></div>
+<div class="wrap reel"><button class="motion" aria-label="Пауза"></button>${['Новогодняя скидка','Вентиляторы','Калориферы','Оптовый расчёт'].map((x,i)=>`<button data-frame="${i}" aria-label="${x}" aria-current="${i===0}"></button>`).join('')}<span class="position"></span><span class="legend">Визуализация оборудования</span></div></div>`
 const text={
  'vts-14-46':'Радиальный вентилятор среднего давления для приточных и вытяжных сетей. При замене сверьте положение выходного патрубка и направление вращения.',
  'vts-4-75':'Радиальный вентилятор низкого давления для воздухообмена в производственных помещениях. Подберите двигатель по сопротивлению сети и расходу воздуха.',

@@ -22,7 +22,7 @@ await page.waitForFunction(()=>document.querySelector('#quote textarea')?.value.
 await page.clock.setSystemTime(new Date('2026-12-31T19:00:10Z'))
 await go('index')
 await page.waitForSelector('.blower.current')
-assert.equal(await page.locator('[data-frame]:visible').count(),2)
+assert.equal(await page.locator('[data-frame]:visible').count(),3)
 await page.setViewportSize({width:1440,height:950})
 await page.emulateMedia({reducedMotion:'reduce'})
 await go('catalog')
