@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://damirmukhutdinoff-collab.github.io/ventex-air/sitemap.xml

@@ -1,1 +1,1 @@
-{"name":"website","private":true,"scripts":{"dev":"vite --port 3000","build":"vite build --base=./","preview":"vite preview"},"devDependencies":{"vite":"^8.4.2"}}
+{"name":"ventex-air","private":true,"type":"module","scripts":{"build":"node build.js","dev":"npm run build && python3 -m http.server 3000 -d docs","preview":"python3 -m http.server 3000 -d docs"}}
