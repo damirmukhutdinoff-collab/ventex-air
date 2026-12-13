@@ -13,7 +13,8 @@ export const categories=[
 ['parts','Запасные части и комплектующие','Подбор узлов для замены по маркировке и присоединительным размерам.','Модель машины|Обозначение узла|Размеры и материал|Номер чертежа'],
 ['draught','Тягодутьевое оборудование','Подача воздуха в топку и удаление продуктов сгорания.','Расход газа, м³/ч|Давление, Па|Температура, °C|Запылённость'],
 ['aspiration','Аспирация и промышленная фильтрация','Удаление пыли в точке образования и очистка потока.','Объём воздуха, м³/ч|Состав пыли|Концентрация на входе и выходе|Режим регенерации'],
-['controls','Автоматика и управление вентиляцией','Регулирование режимов и диспетчеризация вентиляционных систем.','Схема системы|Список сигналов|Мощность нагрузок|Питание и протоколы']
+['controls','Автоматика и управление вентиляцией','Регулирование режимов и диспетчеризация вентиляционных систем.','Схема системы|Список сигналов|Мощность нагрузок|Питание и протоколы'],
+['piping','Инженерная сантехника и обвязка','Арматура, насосы и комплектующие для трубопроводов отопления и водоснабжения.','Номинальный диаметр DN|Номинальное давление PN|Рабочая среда и температура|Материал и тип присоединения']
 ].map(([id,name,desc,types,fields],i)=>({id,name,desc,i,types:fields?types.split('|'):[],fields:(fields||types).split('|'),source:'ТЗ VENTEX AIR, раздел 9'}))
 import tree from './tree.json' with {type:'json'}
 import products from './models.json' with {type:'json'}
@@ -22,7 +23,7 @@ export const items=[...categories,...tree,...models]
 export const byId=new Map(items.map(x=>[x.id,x]))
 export const children=new Map()
 export const lineage=x=>{const branch=[];while(x.parent){x=byId.get(x.parent);if(!x||branch.includes(x))throw Error('Ошибка дерева');branch.unshift(x)}return branch}
-export const origin=x=>x.source.includes('ventarm.ru')?'VentArm · РОВЕН':x.source.includes('holtop.com')?'Holtop':x.source.includes('zao-tst')?'Т.С.Т.':x.source.includes('kotel-kv')?'Котёл-КВ':'УкрБудМаш'
+export const origin=x=>x.source.includes('alias.kz')?'Alias Valve Group':x.source.includes('ironplast.group')?'Iron Plast':x.source.includes('ventarm.ru')?'VentArm · РОВЕН':x.source.includes('holtop.com')?'Holtop':x.source.includes('zao-tst')?'Т.С.Т.':x.source.includes('kotel-kv')?'Котёл-КВ':'УкрБудМаш'
 export const metrics=x=>{
  const e=Object.entries(x.specs||{}),v=r=>e.find(([k])=>r.test(k))?.[1]||''
  let flow=v(/Расход в рабочей|Расход воздуха|[Пп]роизводительность по воздуху/)
@@ -31,7 +32,7 @@ export const metrics=x=>{
  return [flow,v(/Давление, Па.*· H$/)||v(/Давление в рабочей|^Давление, Па|^Полное давление, Па/),v(/^Мощность двигателя|Тепловая мощность|Установленная мощность (электрокалорифера|,)|Установленная мощность, общая/)||(v(/мощность, Вт|Мощность вентилятора, Вт/)?String(+v(/мощность, Вт|Мощность вентилятора, Вт/)/1000):'')||v(/^Двигатель, кВт|^Электродвигатель/).split(/ кВт|\//)[0],v(/^Масса.*кг$/),v(/^Диаметр, мм|^L, мм|^H и B, мм/),v(/^Исполнение$/)]
 }
 export const units=['м³/ч','Па','кВт','кг','мм','исп.']
-export const summary=x=>metrics(x).map((v,i)=>v?v+' '+units[i]:'').filter(Boolean).slice(0,3).join(' · ')
+export const summary=x=>x.i===15?Object.entries(x.specs||{}).slice(0,3).map(([k,v])=>(k==='DN'||k==='PN'?k+' ':'')+v).join(' · '):metrics(x).map((v,i)=>v?v+' '+units[i]:'').filter(Boolean).slice(0,3).join(' · ')
 for(const x of items){
  if(!x.parent){x.kind='category';continue}
  const branch=lineage(x)
@@ -42,5 +43,6 @@ for(const x of items){
  for(const p of branch)p.count=(p.count||0)+1
  }else x.desc=x.detail||branch.at(-1).name
 }
+categories[15].image='shop/valves-0.webp'
 for(const c of categories)c.types=(children.get(c.id)||[]).map(x=>x.name)
 export const kinds={category:'Раздел',group:'Группа',series:'Серия',size:'Типоразмер',part:'Запчасть',model:'Модель'}

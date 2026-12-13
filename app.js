@@ -24,7 +24,11 @@ const b=e.target.closest('[data-fav],[data-compare],[data-add]')
 if(!b)return
 const [k]=Object.keys(b.dataset),id=b.dataset[k],x=find(id)
 let msg='Добавлено'
-if(k==='add')add(x)
+if(k==='add'){
+ const qty=b.closest('.focus')?.querySelector('[data-order-qty]')
+ if(qty&&!qty.reportValidity())return
+ add(x,Number(qty?.value||1))
+}
 else{
  const l=state[k]
  if(l.includes(id)){l.splice(l.indexOf(id),1);msg='Удалено'}else l.push(id)
@@ -62,4 +66,19 @@ if($('#branches')){
  const current=here
  const end=all('#branches [aria-current],#branches .trail').at(-1)
  if(current&&end&&desktop.matches) $('.tree').scrollTop=Math.max(0,end.getBoundingClientRect().top-420)
+}
+
+const price=$('#priceRequest')
+if(price){
+ const params=new URLSearchParams(location.search)
+ const item=find(params.get('item')),qty=params.get('qty')
+ const {city,branch,batch,analogs}=price.elements
+ if(item){branch.value=categories[item.i].id;batch.value=item.name+(/^[1-9][0-9]{0,4}$/.test(qty)?' — '+qty+' шт.':'')}
+ price.onsubmit=e=>{
+  e.preventDefault()
+  if(!city.value.trim()){city.focus();return}
+  const calc=['Запрос оптового прайса. '+branch.selectedOptions[0].textContent,batch.value.trim(),analogs.checked?'Можно предложить аналоги.':'Замены только по согласованию.','Прошу указать цену в тенге, НДС, наличие, срок и стоимость доставки.'].filter(Boolean).join('\n')
+  sessionStorage.setItem('ventexTrade',JSON.stringify({city:city.value.trim(),calc}))
+  location.assign('quote.html?wholesale=1')
+ }
 }

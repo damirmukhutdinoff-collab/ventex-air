@@ -31,6 +31,7 @@ const text={
  'std-300':'Агрегат для воздушного отопления промышленных помещений. При подборе учитывают высоту установки и направление воздушной струи.'
 }
 function narrative(x){
+ if(x.i===15)return '<p>'+((x.specs?byId.get(x.parent).detail:x.detail)||categories[x.i].desc)+'</p>'
  const keys=[x,...lineage(x).reverse()].map(t=>t.id)
  const s=x.specs||{}
  let intro=text[keys.find(k=>text[k])]
@@ -58,6 +59,7 @@ function specs(entries){
 export function quickData(x,n=3){
  const s=x.specs
  if(!s)return ''
+ if(x.i===15)return specs(Object.entries(s).slice(0,n))
  const [flow,powerHead,power,mass]=metrics(x)
  const entries=[['Расход воздуха',flow,'м³/ч'],[s['Максимальный напор, Па']?'Макс. напор':'Давление',powerHead||s['Максимальный напор, Па'],'Па'],[x.i===5||x.i===0?'Мощность':x.i===4?'Потребление':'Двигатель',power,'кВт'],['Масса',mass||s['Масса нетто, кг'],'кг'],['Диаметр',s['Диаметр, мм'],'мм'],['Уровень шума',s['Шум, дБ(А)'],'дБ(А)']]
  return specs(entries.filter(t=>t[1]).slice(0,n).map(([k,v,u])=>[k,v+' '+u]))
@@ -88,13 +90,13 @@ function art(x,scheme=''){
 export function detail(x,scheme=''){
  const model=!!x.specs,cat=categories[x.i],sub=children.get(x.id)||[]
  const series=family(x),label=model?origin(x):kinds[x.kind]
- const overview=`<div class="product model focus">${art(x,scheme)}<div class="order"><div class="sourceLine">${label}${x.sku?' · Арт. '+x.sku:''}</div>${model?'<h1>'+x.name+'</h1>':''}${model?quickData(x,4):narrative(x)}${!model&&x.kind==='part'?'<p>Пришлите маркировку оборудования и размеры узла для проверки совместимости.</p>':''}<div class="orderBtns"><a class="btn" href="quote.html?item=${x.id}">Запросить КП</a><button class="btn light" data-add="${x.id}">${I('Plus')}В спецификацию</button></div><div class="secondary"><button data-compare="${x.id}">${I('ChartNoAxesColumn')}Сравнить</button><button data-fav="${x.id}">${I('Heart')}В избранное</button></div>${model?`<a class="pdfLink" download href="sheets/${x.id}.pdf">${I('Download')}Карточка модели · PDF</a>`:`<a class="pdfLink" download href="${cat.id}.txt">${I('Download')}Опросный лист</a>`}</div></div>`
+ const overview=`<div class="product model focus">${art(x,scheme)}<div class="order"><div class="sourceLine">${x.i===15&&model?'Справочная модель · ':''}${label}${x.sku?' · Арт. '+x.sku:''}</div>${model?'<h1>'+x.name+'</h1>':''}${model?quickData(x,4):narrative(x)}${!model&&x.kind==='part'?'<p>Пришлите маркировку оборудования и размеры узла для проверки совместимости.</p>':''}${model?'<label class="orderQty">Количество <input type="number" min="1" max="99999" step="1" value="1" required data-order-qty> шт.</label>':''}<div class="orderBtns"><a class="btn" href="quote.html?item=${x.id}">Запросить КП</a><button class="btn light" data-add="${x.id}">${I('Plus')}В спецификацию</button></div><div class="secondary"><button data-compare="${x.id}">${I('ChartNoAxesColumn')}Сравнить</button><button data-fav="${x.id}">${I('Heart')}В избранное</button></div>${model?`<a class="pdfLink" download href="sheets/${x.id}.pdf">${I('Download')}Карточка модели · PDF</a>`:`<a class="pdfLink" download href="${cat.id}.txt">${I('Download')}Опросный лист</a>`}</div></div>`
  if(!model){
  const ref=x.ref||series?.ref
  return overview+(ref?`<a class="ref" href="${ref}" rel="noopener" target="_blank">Типоразмеры у производителя ${I('ArrowUpRight')}</a>`:'')+(x.id.startsWith('vr-80-75-no-')?a('wheel-'+x.id,'Подобрать рабочее колесо','ref'):'')
  }
  const doc=(x.pdf||[]).map((u,i)=>`<a href="${u}" target="_blank" rel="noopener">${I('FileText')}${u.includes('katalog')?'Каталог':'Документ'} ${label} · PDF ${x.pdf.length>1?i+1:''}</a>`).join('')
- return overview+`<div class="chapter"><a href="#specs">Характеристики</a><a href="#manuals">Документы</a>${a(series.id,'Серия '+series.name)}${a('delivery','Доставка')}</div><div class="reading"><div><h2 id="specs">Характеристики</h2>${specs(Object.entries(x.specs))}</div><aside><h2>О модели</h2>${narrative(x)}<p class="attribution">Справочные данные · <a href="${x.source}" target="_blank" rel="noopener">${label} ${I('ArrowUpRight')}</a></p><h2 id="manuals">Документация</h2><div class="packet">${doc}${req(x,'Прошу предоставить паспорт и чертёж изделия',I('FileText')+'Паспорт и чертёж по запросу')}${req(x,'Прошу указать изготовителя и предоставить применимые документы о соответствии',I('ShieldCheck')+'Запросить документы о соответствии')}${a('documents','Библиотека документов')}</div></aside></div>`
+ return overview+`<div class="chapter"><a href="#specs">Характеристики</a><a href="#manuals">Документы</a>${a(series.id,'Серия '+series.name)}${a('delivery','Доставка')}</div><div class="reading"><div><h2 id="specs">Характеристики</h2>${specs(Object.entries(x.specs))}</div><aside><h2>О модели</h2>${narrative(x)}<p class="attribution">Справочные данные · <a href="${x.source}" target="_blank" rel="noopener">${label} ${I('ArrowUpRight')}</a>${x.i===15?'<br>Цены в источнике относятся к поставщику. Стоимость и наличие для вашего заказа уточним в КП.':''}</p><h2 id="manuals">Документация</h2><div class="packet">${doc}${req(x,'Прошу предоставить паспорт и чертёж изделия',I('FileText')+'Паспорт и чертёж по запросу')}${req(x,'Прошу указать изготовителя и предоставить применимые документы о соответствии',I('ShieldCheck')+'Запросить документы о соответствии')}${a('documents','Библиотека документов')}</div></aside></div>`
 }
 export function paperwork(){
  const docs=[['Сертификат соответствия','Проверка требований к изделию, области действия и срока документа.'],['Декларация о соответствии','Для сверки обозначения модели, изготовителя и применимых регламентов.'],['Подтверждение происхождения','Для закупок, где требуется установить страну изготовления партии.'],['Подтверждение производителя','Для проверки сведений о заводе и производственной площадке.'],['Паспорт изделия','Характеристики, заводской номер и отметка о приёмке конкретной единицы.'],['Протокол испытаний','Методика, режимы и фактические результаты проведённых проверок.'],['Сертификат на материал','Для сверки марки, партии и показателей материала с требованиями проекта.']]

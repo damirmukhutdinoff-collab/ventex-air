@@ -3383,5 +3383,357 @@
   "kind": "size",
   "detail": "Для подбора ВР 132-30 №12,5 укажите расход воздуха и полное давление в рабочей точке",
   "ref": "https://www.ventilator.spb.ru/catalog/promyshlennye-ventilyatory/ventilyatory-radialnogo-vysokogo-davleniya/radialnye-ventilyatory-vr-132-30/"
+ },
+ {
+  "id": "shutoff",
+  "name": "Запорная арматура",
+  "parent": "piping",
+  "image": "shop/valves-0.webp",
+  "detail": "",
+  "kind": "group"
+ },
+ {
+  "id": "gate-30s41",
+  "name": "Задвижка 30с41нж",
+  "parent": "shutoff",
+  "image": "shop/valves-0.webp",
+  "detail": "Для отключения участка трубопровода. При замене сверьте строительную длину и исполнение фланцев.",
+  "kind": "series"
+ },
+ {
+  "id": "marshal-11s67",
+  "name": "Кран шаровой Маршал 11с67п 2ЦФ",
+  "parent": "shutoff",
+  "image": "shop/pipe-10.webp",
+  "detail": "Для отсечения потока. Сверьте материал уплотнения и размеры ответных фланцев.",
+  "kind": "series"
+ },
+ {
+  "id": "sta-1017",
+  "name": "Кран шаровой STA 1017",
+  "parent": "shutoff",
+  "image": "shop/valves-2.webp",
+  "detail": "Компактный кран с ручкой-флажком. Для замены уточните стандарт резьбы.",
+  "kind": "series"
+ },
+ {
+  "id": "valve-control",
+  "name": "Обратные и регулирующие клапаны",
+  "parent": "piping",
+  "image": "shop/valves-3.webp",
+  "detail": "",
+  "kind": "group"
+ },
+ {
+  "id": "spring-4004",
+  "name": "Клапан обратный пружинный 4004",
+  "parent": "valve-control",
+  "image": "shop/flow-9.webp",
+  "detail": "Ограничивает обратный поток. Направление установки и давление открытия проверьте по паспорту.",
+  "kind": "series"
+ },
+ {
+  "id": "reducer-5065",
+  "name": "Редуктор давления STA 5065",
+  "parent": "valve-control",
+  "image": "shop/valves-7.webp",
+  "detail": "Для снижения давления. Укажите входное и требуемое выходное давление и расчётный расход.",
+  "kind": "series"
+ },
+ {
+  "id": "strainers",
+  "name": "Сетчатые фильтры и грязевики",
+  "parent": "piping",
+  "image": "shop/valves-4.webp",
+  "detail": "",
+  "kind": "group"
+ },
+ {
+  "id": "gl41h-16",
+  "name": "Фильтр сетчатый GL41H-16",
+  "parent": "strainers",
+  "image": "shop/valves-4.webp",
+  "detail": "Для механической очистки теплоносителя. Согласуйте размер ячейки и доступ для извлечения сетки.",
+  "kind": "series"
+ },
+ {
+  "id": "strainer-4008",
+  "name": "Фильтр сетчатый 4008",
+  "parent": "strainers",
+  "image": "shop/valves-5.webp",
+  "detail": "Для защиты арматуры от механических примесей. Уточните размер ячейки сетки.",
+  "kind": "series"
+ },
+ {
+  "id": "mud-flange",
+  "name": "Грязевик фланцевый",
+  "parent": "strainers",
+  "image": "shop/flow-8.webp",
+  "detail": "Для отделения механических примесей в водяном контуре. Укажите положение патрубков и способ удаления осадка.",
+  "kind": "series"
+ },
+ {
+  "id": "expansion",
+  "name": "Компенсаторы и гибкие вставки",
+  "parent": "piping",
+  "image": "shop/valves-8.webp",
+  "detail": "",
+  "kind": "group"
+ },
+ {
+  "id": "jgd41-16",
+  "name": "Гибкая вставка JGD41-16",
+  "parent": "expansion",
+  "image": "shop/valves-9.webp",
+  "detail": "Для снижения передачи вибрации от оборудования к трубопроводу. Уточните допустимые перемещения и материал эластичной части.",
+  "kind": "series"
+ },
+ {
+  "id": "comp-rm",
+  "name": "Компенсатор резиновый RM",
+  "parent": "expansion",
+  "image": "shop/valves-9.webp",
+  "detail": "Для гибкого соединения трубопровода. Уточните монтажную длину и температурный режим.",
+  "kind": "series"
+ },
+ {
+  "id": "steel-flanges",
+  "name": "Стальные фланцы и заглушки",
+  "parent": "piping",
+  "image": "shop/valves-10.webp",
+  "detail": "",
+  "kind": "group"
+ },
+ {
+  "id": "flange-16",
+  "name": "Фланец ответный стальной",
+  "parent": "steel-flanges",
+  "image": "shop/valves-10.webp",
+  "detail": "Для стыковки арматуры с трубопроводом. Проверьте исполнение уплотнительной поверхности и расположение отверстий.",
+  "kind": "series"
+ },
+ {
+  "id": "flange-10",
+  "name": "Фланец приварной PN 10 ГОСТ 33259-2015",
+  "parent": "steel-flanges",
+  "image": "shop/valves-10.webp",
+  "detail": "Для ответного соединения. Сверьте номинальное давление и тип поверхности с документацией на арматуру.",
+  "kind": "series"
+ },
+ {
+  "id": "blank-16",
+  "name": "Фланец-заглушка",
+  "parent": "steel-flanges",
+  "image": "shop/pipe-11.webp",
+  "detail": "Для перекрытия торца трубопровода. Уточните крепёж, тип прокладки и исполнение уплотнительной поверхности.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-instruments",
+  "name": "Измерительные приборы",
+  "parent": "piping",
+  "image": "shop/flow-4.webp",
+  "detail": "",
+  "kind": "group"
+ },
+ {
+  "id": "tb-bagoria",
+  "name": "Термометры Багория",
+  "parent": "pipe-instruments",
+  "image": "shop/flow-5.webp",
+  "detail": "Для местного контроля температуры. Проверьте длину погружной части и размеры гильзы.",
+  "kind": "series"
+ },
+ {
+  "id": "pressure-ecomera",
+  "name": "Манометры Экомера",
+  "parent": "pipe-instruments",
+  "image": "shop/flow-4.webp",
+  "detail": "Для контроля давления на трубопроводе. При заказе укажите диапазон шкалы, резьбу и класс точности.",
+  "kind": "series"
+ },
+ {
+  "id": "meter-ecomera",
+  "name": "Счётчик холодной воды Экомера",
+  "parent": "pipe-instruments",
+  "image": "shop/flow-6.webp",
+  "detail": "Для учёта расхода холодной воды. Уточните диапазон расхода и монтажную длину.",
+  "kind": "series"
+ },
+ {
+  "id": "water-pumps",
+  "name": "Насосы для воды и отопления",
+  "parent": "piping",
+  "image": "shop/flow-0.webp",
+  "detail": "",
+  "kind": "group"
+ },
+ {
+  "id": "wilo-circ",
+  "name": "Циркуляционные насосы Wilo",
+  "parent": "water-pumps",
+  "image": "shop/flow-0.webp",
+  "detail": "Укажите расход, требуемый напор, температуру и назначение контура.",
+  "kind": "series"
+ },
+ {
+  "id": "wilo-drain",
+  "name": "Дренажные насосы Wilo",
+  "parent": "water-pumps",
+  "image": "shop/flow-3.webp",
+  "detail": "Укажите степень загрязнения воды, высоту подъёма и расстояние до точки сброса.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-fittings",
+  "name": "Трубы, фитинги и монтаж",
+  "parent": "piping",
+  "image": "shop/pipe-1.webp",
+  "detail": "",
+  "kind": "group"
+ },
+ {
+  "id": "heating-parts",
+  "name": "Отопление и радиаторная арматура",
+  "parent": "piping",
+  "image": "shop/flow-11.webp",
+  "detail": "",
+  "kind": "group"
+ },
+ {
+  "id": "rad-5033",
+  "name": "Клапан радиаторный 5033",
+  "parent": "heating-parts",
+  "image": "shop/flow-10.webp",
+  "detail": "Термостатический клапан для радиатора. Согласуйте тип термоголовки и направление потока.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-disc",
+  "name": "Затворы дисковые межфланцевые",
+  "parent": "shutoff",
+  "image": "shop/valves-1.webp",
+  "detail": "Для расчёта нужны следующие данные. Длина корпуса, управление и тип уплотнения.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-globe",
+  "name": "Вентили фланцевые",
+  "parent": "shutoff",
+  "image": "shop/valves-6.webp",
+  "detail": "Для расчёта нужны следующие данные. Материал седла, размеры фланцев и направление потока.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-star-rs",
+  "name": "Wilo Star-RS",
+  "parent": "water-pumps",
+  "image": "shop/flow-0.webp",
+  "detail": "Для расчёта нужны следующие данные. Требуемый напор, расход и монтажная длина.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-top-s",
+  "name": "Wilo TOP-S",
+  "parent": "water-pumps",
+  "image": "shop/flow-1.webp",
+  "detail": "Для расчёта нужны следующие данные. Расход, напор и тип присоединения.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-wj",
+  "name": "Wilo WJ",
+  "parent": "water-pumps",
+  "image": "shop/flow-2.webp",
+  "detail": "Для расчёта нужны следующие данные. Расход, высота всасывания и параметры электросети.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-radiators",
+  "name": "Радиаторы отопления",
+  "parent": "heating-parts",
+  "image": "shop/flow-11.webp",
+  "detail": "Для расчёта нужны следующие данные. Тепловая нагрузка, межосевое расстояние и схема подключения.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-pipe-steel",
+  "name": "Стальные трубы",
+  "parent": "pipe-fittings",
+  "image": "shop/pipe-4.webp",
+  "detail": "Для расчёта нужны следующие данные. Наружный диаметр, толщина стенки и длина.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-poly",
+  "name": "Полимерные трубы",
+  "parent": "pipe-fittings",
+  "image": "shop/pipe-5.webp",
+  "detail": "Для расчёта нужны следующие данные. Материал, наружный диаметр и серия трубы.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-ppu",
+  "name": "Трубы в ППУ-изоляции",
+  "parent": "pipe-fittings",
+  "image": "shop/pipe-6.webp",
+  "detail": "Для расчёта нужны следующие данные. Размер трубы, материал оболочки и тип прокладки.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-elbow",
+  "name": "Отводы стальные",
+  "parent": "pipe-fittings",
+  "image": "shop/pipe-0.webp",
+  "detail": "Для расчёта нужны следующие данные. Угол поворота, радиус и толщина стенки.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-tee",
+  "name": "Тройники стальные",
+  "parent": "pipe-fittings",
+  "image": "shop/pipe-1.webp",
+  "detail": "Для расчёта нужны следующие данные. Диаметры магистрали и ответвления.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-transition",
+  "name": "Переходы стальные",
+  "parent": "pipe-fittings",
+  "image": "shop/pipe-2.webp",
+  "detail": "Для расчёта нужны следующие данные. Наружные диаметры, толщины стенок и соосность.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-plug",
+  "name": "Заглушки приварные",
+  "parent": "pipe-fittings",
+  "image": "shop/pipe-3.webp",
+  "detail": "Для расчёта нужны следующие данные. Наружный диаметр и толщина стенки.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-hose",
+  "name": "Гибкая подводка",
+  "parent": "pipe-fittings",
+  "image": "shop/pipe-7.webp",
+  "detail": "Для расчёта нужны следующие данные. Длина, резьба и рабочая среда.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-fix",
+  "name": "Крепёж фланцев",
+  "parent": "pipe-fittings",
+  "image": "shop/pipe-8.webp",
+  "detail": "Для расчёта нужны следующие данные. Резьба, длина и класс прочности.",
+  "kind": "series"
+ },
+ {
+  "id": "pipe-seal",
+  "name": "Прокладки фланцевые",
+  "parent": "pipe-fittings",
+  "image": "shop/pipe-9.webp",
+  "detail": "Для расчёта нужны следующие данные. Размеры, материал и тип поверхности фланца.",
+  "kind": "series"
  }
 ]

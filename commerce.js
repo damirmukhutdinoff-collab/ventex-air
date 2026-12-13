@@ -7,11 +7,11 @@ export function save(){
  localStorage.setItem('ventex1',JSON.stringify(state))
  if($('#summary'))$('#summary').innerHTML=lines.length?link('spec','В заявку войдёт спецификация ('+lines.length+'). Проверить состав →'):''
 }
-export function add(x){
+export function add(x,qty=1){
  const type=$('#type')&&location.pathname.endsWith('/'+x.id+'.html')?$('#type').value:''
  const found=lines.find(y=>y.id===x.id&&(x.parent||y.mark===type))
- if(found)found.qty=Math.min(99999,found.qty+1)
- else lines.push({id:x.id,name:categories[x.i].name,mark:x.parent?((x.kind==='part'||x.kind==='group')?items.find(y=>y.id===x.parent).name+' / '+x.name:x.name):type,qty:1,note:''})
+ if(found)found.qty=Math.min(99999,found.qty+qty)
+ else lines.push({id:x.id,name:categories[x.i].name,mark:x.parent?((x.kind==='part'||x.kind==='group')?items.find(y=>y.id===x.parent).name+' / '+x.name:x.name):type,qty,note:''})
  save()
 }
 const columns=['№','Наименование','Маркировка','Кол-во','Ед.','Комментарий']
@@ -46,6 +46,12 @@ const form=$('#quote')
 if(form){
  save()
  const params=new URLSearchParams(location.search),item=items.find(x=>x.id===params.get('item'))
+ if(params.get('wholesale')==='1'){
+  const trade=JSON.parse(sessionStorage.getItem('ventexTrade')||'null')
+  if(trade){params.set('calc',trade.calc);params.set('city',trade.city)}
+ }
+ if(item&&/^[1-9][0-9]{0,4}$/.test(params.get('qty')))form.elements['Количество'].value=params.get('qty')
+ if(params.has('city'))form.elements['Город доставки'].value=params.get('city').slice(0,100)
  if(item)form.elements['Оборудование'].value=[item.kind==='group'||item.kind==='part'?items.find(y=>y.id===item.parent).name+' · '+item.name:item.name,params.get('type')].filter(Boolean).join(' · ')
  form.querySelector('textarea').value=(params.get('calc')||'').slice(0,1200)
 const f=$('#files'),feedback=$('#fileState')

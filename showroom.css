@@ -330,3 +330,74 @@ main>section.wrap:has(.catalogLayout){padding-top:29px}
  .alternatives button{gap:12px}
 }
 @media print{.alternatives{display:none}.withOptions{display:block}}
+
+/* Комплектация объектов */
+.supplyBanner,.trade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,54px);align-items:center}
+.supplyBanner{margin:42px 0 12px;padding:clamp(22px,3vw,48px);background:linear-gradient(120deg,#0a2239,#0c4268);color:white;border-radius:12px}
+.supplyBanner h2,.trade h2{font-size:clamp(23px,2.25vw,34px);margin:9px 0 16px;line-height:1.12}
+.supplyBanner h2,.supplyBanner a{color:white}
+.supplyBanner .kicker{color:#84ccff}
+.supplyBanner p{color:#d6e6f3;margin:12px 0 24px;max-width:53ch}
+.supplyBanner .row{font-weight:600;gap:18px;font-size:14px}
+.supplyBanner .row .btn{background:#ffa341;color:#111f2b;border-radius:6px}
+.supplyBanner .row .btn:hover{background:#ffb865}
+.supplyBanner>div:last-child{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.supplyBanner>div:last-child a{display:flex;flex-direction:column;background:white;border-radius:8px;color:var(--ink);font-size:15px;font-weight:600;overflow:hidden;transition:transform 180ms ease}
+.supplyBanner>div:last-child a:hover{transform:translateY(-3px);color:var(--blue)}
+.supplyBanner img{width:100%;aspect-ratio:1;object-fit:contain}
+.supplyBanner span{line-height:1.25;padding:8px 13px 18px}
+.trade{align-items:start;max-width:1150px;margin:30px 0 60px}
+.trade>div{padding:20px 0}
+.trade p{max-width:54ch}
+.trade a,.tradeLinks{display:flex;align-items:center;gap:10px;font-weight:600}
+.tradeLinks{align-items:start;flex-direction:column;border-top:1px solid var(--line);padding:24px 0;margin-top:26px;gap:18px}
+#priceRequest,.waterFilter,.supplyNote{background:#eff5fa;border-radius:9px;padding:clamp(18px,2.5vw,34px)}
+#priceRequest h2{font-size:23px;margin:0 0 24px}
+#priceRequest textarea{min-height:110px;resize:vertical}
+#priceRequest .btn{width:100%}
+#priceRequest .consent,.orderQty{display:flex;align-items:center;gap:10px}
+#priceRequest .consent input{width:18px;height:18px;margin:0}
+#priceRequest small,.waterFilter small{display:block;color:#496073;line-height:1.4;margin-top:12px}
+.waterFilter,.supplyNote{margin:20px 0 30px;padding:22px}
+.waterTop,.supplyNote{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.waterTop{margin-bottom:16px}
+.waterTop strong,.supplyNote strong{font-size:19px;line-height:1.25}
+.waterTop a,.supplyNote a{color:var(--blue);font-weight:600;font-size:14px}
+.waterOptions,#pipeOptions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+.waterOptions{grid-template-columns:repeat(2,minmax(0,.85fr)) repeat(2,minmax(0,1.2fr)) auto}
+.waterOptions label{margin:0}
+.waterOptions select,.waterOptions button,#pipeOptions select{padding:7px 10px;min-height:45px}
+.supplyNote>div:first-child{flex:1 1 320px}
+.supplyNote>div:last-child{display:flex;flex-wrap:wrap;gap:14px 24px}
+.supplyNote p{max-width:65ch;font-size:14px;margin:6px 0 0}
+.orderQty{margin:20px 0 0}
+.orderQty input{width:104px;margin:0;padding:9px 12px}
+.orderQty+.orderBtns{margin-top:15px}
+@media(max-width:1170px){
+ .supplyBanner{grid-template-columns:1fr 1fr}
+ .supplyBanner span{font-size:13px;padding:9px;overflow-wrap:anywhere}
+ .waterOptions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .waterOptions .btn{grid-column:span 2}
+}
+@media(max-width:930px){
+ .supplyBanner,.trade{grid-template-columns:1fr}
+ .supplyBanner img{height:130px}
+ .trade>div,.tradeLinks{padding-bottom:0}
+ .trade{gap:10px;margin:0 0 28px}
+ #pipeOptions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .supplyBanner{padding:18px 14px;margin-top:24px}
+ .supplyBanner .row{gap:13px;flex-wrap:wrap}
+ .supplyBanner .row a{width:100%;text-align:center}
+ .supplyBanner>div:last-child{gap:5px}
+ .supplyBanner img{height:auto}
+ .supplyBanner span{padding:6px;font-size:12px}
+ .waterFilter,.supplyNote{padding:16px}
+ .waterOptions label,#pipeOptions label{font-size:12px}
+ .waterOptions,#pipeOptions{gap:9px}
+ .waterOptions select,#pipeOptions select{padding:6px;font-size:14px}
+ .waterOptions label:nth-child(n+3),#pipeOptions label:nth-child(n+3){grid-column:span 2}
+}
+@media print{.supplyBanner,.supplyNote,.orderQty,.waterFilter{display:none}}
+img:is([src$="/valves-4.webp"],[src$="/valves-5.webp"],[src$="/valves-10.webp"]){clip-path:inset(5% 0 0)}

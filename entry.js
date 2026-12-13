@@ -83,3 +83,14 @@ if($('.quick')&&$('.catalogBody')){
  const ask=$('.catalogBody a[href^="quote.html?item="]')
  if(ask)$('.quick a:last-child').href=ask.href.split('&')[0]
 }
+
+const qty=$('[data-order-qty]')
+if(qty){
+ const links=document.querySelectorAll('.orderBtns a,.quick a:last-child,.supplyNote a[href^="quote.html"],.supplyNote a[href^="wholesale.html"]')
+ for(const a of links)a.addEventListener('click',e=>{if(!qty.reportValidity())e.preventDefault()})
+ qty.oninput=()=>{for(const a of links){
+  const u=new URL(a.href)
+  u.searchParams.set('qty',qty.value)
+  a.href=u.pathname.split('/').pop()+u.search
+ }}
+}

@@ -7,6 +7,7 @@ export function access(x){
  return `<div class="access"><div>${x.count?`<a class="btn" href="${to}">Фильтры · ${x.count} исполнений</a>`:`<a href="quote.html?item=${x.id}">Подбор по заданию →</a>`}${options.length?`<label>Серия<select id="jump"><option value="">Выберите из списка</option>${options.map(y=>'<option value="'+y.id+'">'+y.name+'</option>').join('')}</select></label>`:''}<a href="${cat.id}.txt" download>Опросный лист ↓</a></div></div>`
 }
 export function scope(x,parts){
+ if(x.i===15)return ''
  if(x.kind==='category')return `<h2>Условия заказа</h2><div class="guide">${link('production','Собственное производство','tile')}${link('custom','Изготовление по чертежам','tile')}${link('dealers','Поставка оборудования партнёров','tile')}</div><p>В Алматы изготавливаем калориферы. Для других изделий способ изготовления или поставки и завод уточняем при согласовании заказа. Справочные характеристики относятся к указанным источникам.</p>`
  if(!x.specs&&x.kind!=='size')return ''
  const ask=(title,msg)=>'<a class="tile" href="quote.html?item='+x.id+'&calc='+encodeURIComponent(msg)+'">'+title+' →</a>'

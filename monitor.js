@@ -33,13 +33,13 @@ report('На редакторскую проверку — '+words.size+' сло
 for(const [word,file] of words)report('- '+word+' · '+file)
 if(process.argv.includes('--live')){
  const root='https://damirmukhutdinoff-collab.github.io/ventex-air/'
- for(const file of ['index.html','catalog.html','contacts.html','quote.html','documents.html','vr-80-75-no-5.html','assets/ventex-catalog.xlsx','sitemap.xml']){
+ for(const file of ['index.html','catalog.html','contacts.html','quote.html','documents.html','vr-80-75-no-5.html','assets/ventex-catalog.xlsx','sitemap.xml','piping.html','gl41h-16-32.html','wholesale.html']){
  try{
  const buf=execFileSync('curl',['-fsSL','--max-time','25','--retry','2',root+file],{maxBuffer:10000000})
  if(buf.length<100||file.endsWith('.html')&&!buf.toString().includes('<title>'+read(file).split('<title>')[1].split('</title>')[0]+'</title>')||file.endsWith('.xlsx')&&buf.toString('ascii',0,2)!=='PK'||file.endsWith('.xml')&&!buf.includes('<urlset'))errors.push(file+' — содержимое не совпадает')
  }catch(e){errors.push(file+' — '+e.message)}
  }
- report('Проверено 8 адресов GitHub Pages')
+ report('Проверено 11 адресов GitHub Pages')
 }
 for(const e of errors.slice(0,15))report(e)
 if(errors.length||words.size)process.exitCode=1

@@ -6,6 +6,14 @@ export const norm=v=>String(v).toLowerCase().replace(/(\d)[.,]0(?=\s*$)/,'$1').r
 const map=new Map()
 export function matches(x,v){
  if(!v.trim())return true
+ if(x.i===15&&x.specs){
+  const dn=v.match(/(?:dn|ду|дн)\s*=?\s*(\d+)/i),pn=v.match(/(?:pn|ру|пн)\s*=?\s*(\d+)/i)
+  if(dn||pn){
+   if(dn&&dn[1]!==x.specs.DN||pn&&pn[1]!==x.specs.PN)return false
+   const rest=v.replace(dn?.[0]||'','').replace(pn?.[0]||'','').trim()
+   return !rest||matches(x,rest)||rest.split(/\s+/).every(t=>norm(x.name).includes(norm(t)))
+  }
+ }
  if(!map.has(x))map.set(x,[x.name,x.id,x.desc,x.sku||'',...Object.entries(x.specs||{}).map(pair=>pair.join(' '))].map(norm))
  const key=norm(v.replace(/купить|черт[её]ж|характеристики|радиальный вентилятор|вентилятор |дымосос |калорифер /gi,'').trim())||norm(v)
  if(x.kind==='model'&&norm(x.name).includes(key))return true
@@ -44,7 +52,7 @@ export function start(sync){
  const seen=new Map(models.map(x=>[x,metrics(x)]))
  function show(){
  const slice=arr.slice(page*24,page*24+24)
- out.innerHTML=!arr.length?none:rows?table([['Модель','Расход, м³/ч','Давление, Па','Мощность, кВт','Действия'],...slice.map(x=>[link(x.id,photo(x)+x.name,'miniModel'),...seen.get(x).slice(0,3).map(v=>v||'—'),actions(x)])]):'<div class="stockGrid">'+slice.map(entryCard).join('')+'</div>'
+ out.innerHTML=!arr.length?none:rows&&cat.value==='piping'?table([['Модель','DN','PN','Присоединение','Материал','Действия'],...slice.map(x=>[link(x.id,photo(x)+x.name,'miniModel'),...['DN','PN','Присоединение','Материал'].map(k=>x.specs[k]||'—'),actions(x)])]):rows?table([['Модель','Расход, м³/ч','Давление, Па','Мощность, кВт','Действия'],...slice.map(x=>[link(x.id,photo(x)+x.name,'miniModel'),...seen.get(x).slice(0,3).map(v=>v||'—'),actions(x)])]):'<div class="stockGrid">'+slice.map(entryCard).join('')+'</div>'
  $('#counter').textContent='Найдено моделей и исполнений — '+arr.length
  $('#paging').hidden=arr.length<=24
  $('#back').disabled=page===0;$('#more').disabled=(page+1)*24>=arr.length
@@ -56,11 +64,17 @@ export function start(sync){
  let hit=$('#direct')
  if(!hit){hit=document.createElement('div');hit.id='direct';form.after(hit)}
  hit.innerHTML=q.value?items.filter(x=>norm(x.name)===norm(q.value)||norm(x.id)===norm(q.value)).map(x=>link(x.id,x.name+' →','btn')).join(''):''
- const tests=[...form.querySelectorAll('[data-metric]')].filter(el=>el.value)
+ const pipe=cat.value==='piping'
+ $('#pipeOptions').hidden=!pipe
+ form.querySelector('.metrics').hidden=pipe
+ for(const o of sort.options)if(o.value==='0'||o.value==='2')o.hidden=pipe
+ if(pipe&&['0','2'].includes(sort.value))sort.value=''
+ const attrs=[...$('#pipeOptions').querySelectorAll('select')].filter(el=>pipe&&el.value)
+ const tests=[...form.querySelectorAll('[data-metric]')].filter(el=>el.value&&!pipe)
  const branch=byId.get(cat.value)
  const sub=$('#series').value,size=$('#size').value
  if(branch||sub||size){$('#advanced').classList.add('open');$('#filterButton').setAttribute('aria-expanded','true')}
- arr=models.filter(x=>(!branch||x.i===branch.i)&&(!sub||lineage(x).some(t=>t.id===sub))&&(!size||x.id===size||x.parent===size)&&matches(x,q.value)&&tests.every(el=>{
+ arr=models.filter(x=>(!branch||x.i===branch.i)&&(!sub||lineage(x).some(t=>t.id===sub))&&(!size||x.id===size||x.parent===size)&&attrs.every(el=>x.specs[el.name]===el.value)&&matches(x,q.value)&&tests.every(el=>{
  const v=seen.get(x)[+el.dataset.metric]
  if(!v)return false
  if(el.dataset.metric==='5')return v===el.value
@@ -84,6 +98,9 @@ export function start(sync){
  if(line?.kind==='group')ser.add(new Option(line.name,line.id))
  if(line&&['group','series'].includes(line.kind))ser.value=line.id
  fillSizes()
+ for(const el of $('#pipeOptions').querySelectorAll('select')){
+  if([...el.options].some(o=>o.value===params.get(el.name)))el.value=params.get(el.name)
+ }
  $('#filterButton').onclick=()=>$('#filterButton').setAttribute('aria-expanded',$('#advanced').classList.toggle('open'))
  form.oninput=e=>{if(e.target===cat)ser.value='';if([cat,ser].includes(e.target))fillSizes();filter()};form.onsubmit=e=>e.preventDefault();form.onreset=()=>setTimeout(()=>{fillSizes();filter()})
  b.onclick=()=>{rows=!rows;b.innerHTML=rows?'Карточки':'Таблица';show()}
