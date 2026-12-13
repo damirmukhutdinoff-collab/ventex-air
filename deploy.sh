@@ -1,6 +1,7 @@
 #!/bin/sh
 set -eu
 npm run build
+npm run check
 git diff --exit-code HEAD -- docs || { echo 'Сначала сохраните изменения docs в main'; exit 1; }
 test -z "$(git ls-files --others --exclude-standard docs)"
 git fetch origin gh-pages

@@ -178,3 +178,30 @@ td,th{padding:10px}
 dialog{border:0;border-radius:10px;margin:auto;padding:16px}
 dialog::backdrop{background:#081e39a6}
 dialog img{display:block;width:min(76vw,650px);height:66vh}
+.directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px;margin-bottom:30px}
+.directory a{padding:17px 0;justify-content:space-between;border-bottom:1px solid var(--line)}
+.directory small{font-weight:500}
+.directory svg{color:var(--blue)}
+.product{display:grid;grid-template-columns:1.4fr 1fr;align-items:start;gap:clamp(18px,5vw,90px)}
+.product aside h3{margin:0}
+.product figure img{height:210px}
+.diagram svg{width:100%;height:auto}
+.product p{max-width:62ch}
+#finder{padding:24px;background:var(--mist);scroll-margin-top:15px}
+.metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#sort{width:auto}
+#list .actions{flex-wrap:nowrap}
+#paging{justify-content:center}
+.crumb{line-height:2}
+section h1{font-size:clamp(26px,3vw,44px)}
+#results a,.directory a,td,th{overflow-wrap:anywhere}
+#docs a{flex-wrap:wrap}
+#docs a[hidden]{display:none!important}
+#results a{min-height:40px}
+#results h3{margin-top:18px}
+@media(max-width:1000px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.directory{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.directory,.product{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#finder{padding:14px}.metrics label{display:flex;flex-direction:column;justify-content:space-between}.product .row{gap:10px}.directory a{min-width:0}.catalog-page th,.catalog-page td{min-width:115px}.product .btn{padding:0 12px}}
+@media print{header,footer,.actions,.tools,#toast,.directory,.product button,.crumb,.panel a{display:none!important}.wrap{width:100%}td,th{padding:4px}body{font-size:11pt}tr{break-inside:avoid}.scroll{overflow:visible}.product{display:block}h1{font-size:20pt}h2{font-size:14pt;margin:16px 0}main:before{content:'VENTEX AIR KAZAKHSTAN    +7 706 604 41 36   ·   Справочный лист'}main section{padding:12px 0}.diagram{max-width:300px}}
+.directory img{width:72px;height:76px;object-fit:contain}
+.directory a span{flex:1;min-width:0}
+@media(max-width:760px){.directory img{width:62px;height:60px}}

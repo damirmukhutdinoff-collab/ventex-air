@@ -2686,5 +2686,47 @@
   "parent": "vo-06-300",
   "detail": "",
   "kind": "size"
+ },
+ {
+  "id": "xhbq-dmtha",
+  "name": "Holtop XHBQ · DMTHA",
+  "parent": "ahu-ustanovki-s-rekuperatsiey",
+  "detail": "Приточно-вытяжные установки с рекуперацией",
+  "kind": "series"
+ },
+ {
+  "id": "xhbq-pmth",
+  "name": "Holtop XHBQ · PMTH",
+  "parent": "ahu-ustanovki-s-rekuperatsiey",
+  "detail": "Приточно-вытяжные установки с рекуперацией",
+  "kind": "series"
+ },
+ {
+  "id": "xhbq-th",
+  "name": "Holtop XHBQ · TH",
+  "parent": "ahu-ustanovki-s-rekuperatsiey",
+  "detail": "Приточно-вытяжные установки с рекуперацией",
+  "kind": "series"
+ },
+ {
+  "id": "xhbq-tz",
+  "name": "Holtop XHBQ · TZ",
+  "parent": "ahu-ustanovki-s-rekuperatsiey",
+  "detail": "Приточно-вытяжные установки с рекуперацией",
+  "kind": "series"
+ },
+ {
+  "id": "xhbq-l-d",
+  "name": "Holtop XHBQ · L-D",
+  "parent": "ahu-ustanovki-s-rekuperatsiey",
+  "detail": "Приточно-вытяжные установки с рекуперацией",
+  "kind": "series"
+ },
+ {
+  "id": "xhbq-d-g",
+  "name": "Holtop XHBQ · D-G",
+  "parent": "ahu-ustanovki-s-rekuperatsiey",
+  "detail": "Приточно-вытяжные установки с рекуперацией",
+  "kind": "series"
  }
 ]

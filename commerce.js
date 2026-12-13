@@ -11,7 +11,7 @@ export function add(x){
  const type=$('#type')&&location.pathname.endsWith('/'+x.id+'.html')?$('#type').value:''
  const found=lines.find(y=>y.id===x.id&&(x.parent||y.mark===type))
  if(found)found.qty=Math.min(99999,found.qty+1)
- else lines.push({id:x.id,name:categories[x.i].name,mark:x.parent?x.name:type,qty:1,note:''})
+ else lines.push({id:x.id,name:categories[x.i].name,mark:x.parent?((x.kind==='part'||x.kind==='group')?items.find(y=>y.id===x.parent).name+' / '+x.name:x.name):type,qty:1,note:''})
  save()
 }
 const columns=['№','Наименование','Маркировка','Кол-во','Ед.','Комментарий']
@@ -45,7 +45,7 @@ const form=$('#quote')
 if(form){
  save()
  const params=new URLSearchParams(location.search),item=items.find(x=>x.id===params.get('item'))
- if(item)form.elements['Оборудование'].value=[item.name,params.get('type')].filter(Boolean).join(' · ')
+ if(item)form.elements['Оборудование'].value=[item.kind==='group'||item.kind==='part'?items.find(y=>y.id===item.parent).name+' · '+item.name:item.name,params.get('type')].filter(Boolean).join(' · ')
  form.querySelector('textarea').value=(params.get('calc')||'').slice(0,1200)
  form.onsubmit=e=>{
  e.preventDefault()
