@@ -79,3 +79,8 @@ document.addEventListener('click',e=>{
  pic.src=btn.dataset.view;pic.alt=btn.title
  for(const b of fig.querySelectorAll('button'))b.setAttribute('aria-pressed',b===btn)
 })
+if($('#jump'))$('#jump').onchange=e=>{if(e.target.value)location.assign(e.target.value+'.html')}
+if($('.quick')&&$('.catalogBody')){
+ const ask=$('.catalogBody a[href^="quote.html?item="]')
+ if(ask)$('.quick a:last-child').href=ask.href.split('&')[0]
+}

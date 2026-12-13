@@ -1,7 +1,7 @@
 import {items,categories,models,metrics,units,byId,lineage,summary,kinds} from './data.js'
 import {link,table,actions,photo,I} from './components.js'
 const $=s=>document.querySelector(s)
-export const norm=v=>String(v).toLowerCase().replace(/(\d)[.,]0(?=\s*$)/,'$1').replace(/^дымосос\s+/,'').replace(/ё/g,'е').replace(/×/g,'х').replace(/ts/g,'ц').replace(/[a-z]/g,l=>'абцдефгхийклмнопкрстуввхыз'['abcdefghijklmnopqrstuvwxyz'.indexOf(l)]).replace(/[^а-я0-9]/g,'')
+export const norm=v=>String(v).toLowerCase().replace(/(\d)[.,]0(?=\s*$)/,'$1').replace(/^(?:дымосос|циклон|калорифер|вентилятор)\s+(?=\S)/,'').replace(/^рабоч(?:ее|ие) кол[её]с[оа] (дымосос|вентилятор)(а|ов)?$/,'parts-$1ы-rabochie-kolesa').replace('parts-дымососы','parts-dymososy').replace('parts-вентиляторы','parts-ventilyatory').replace(/^vc(?=\s*\d)/,'вц').replace(/ё/g,'е').replace(/×/g,'х').replace(/ts/g,'ц').replace(/[a-z]/g,l=>'абцдефгхийклмнопкрстуввхыз'['abcdefghijklmnopqrstuvwxyz'.indexOf(l)]).replace(/[^а-я0-9]/g,'')
 const map=new Map()
 export function matches(x,v){
  if(!v.trim())return true
@@ -15,11 +15,11 @@ export function suggestions(){
  const search=$('#search input')
  search.oninput=()=>{
  const q=search.value.trim()
- const exact=items.filter(x=>norm(x.name)===norm(q)||x.sku&&norm(x.sku)===norm(q))
+ const exact=items.filter(x=>norm(x.name)===norm(q)||norm(x.id)===norm(q)||x.sku&&norm(x.sku)===norm(q))
  const groups=q?[exact,models.filter(x=>!exact.includes(x)),items.filter(x=>x.parent&&!x.specs&&!exact.includes(x)),categories.filter(x=>!exact.includes(x))]:[[],[],[],categories]
  $('#results').innerHTML=groups.map((group,i)=>{
  const a=group.filter(x=>matches(x,q)).sort((a,b)=>Number(norm(b.name)===norm(q))-Number(norm(a.name)===norm(q)))
- return a.length?'<h3>'+['Точное совпадение','Модели','Серии и группы','Разделы'][i]+' · '+a.length+'</h3><div class="links">'+a.slice(0,12).map(x=>link(x.id,(x.kind==='category'?photo(x):'')+x.name)).join('')+'</div>':''
+ return a.length?'<h3>'+['Точное совпадение','Модели','Серии и группы','Разделы'][i]+' · '+a.length+'</h3><div class="links">'+a.slice(0,12).map(x=>link(x.id,photo({...x,image:x.id.includes('wheel-')?'fan-3.webp':x.image})+'<span>'+x.name+'<small>'+(x.specs?summary(x):kinds[x.kind]+' · '+categories[x.i].name)+'</small></span>')).join('')+'</div>':''
  }).join('')||none
  }
  search.oninput()
@@ -54,7 +54,7 @@ export function start(sync){
  page=0
  let hit=$('#direct')
  if(!hit){hit=document.createElement('div');hit.id='direct';form.after(hit)}
- hit.innerHTML=q.value?items.filter(x=>norm(x.name)===norm(q.value)).map(x=>link(x.id,x.name+' →','btn')).join(''):''
+ hit.innerHTML=q.value?items.filter(x=>norm(x.name)===norm(q.value)||norm(x.id)===norm(q.value)).map(x=>link(x.id,x.name+' →','btn')).join(''):''
  const tests=[...form.querySelectorAll('[data-metric]')].filter(el=>el.value)
  const branch=byId.get(cat.value)
  const sub=$('#series').value,size=$('#size').value
@@ -77,6 +77,11 @@ export function start(sync){
  const list=items.filter(t=>(t.kind==='size'&&t.count||t.specs&&byId.get(t.parent).kind!=='size')&&(!branch||t.i===branch.i)&&(!ser.value||lineage(t).some(x=>x.id===ser.value)))
  size.replaceChildren(new Option('Все типоразмеры',''),...list.map(t=>new Option(t.name,t.id)))
  }
+ const params=new URLSearchParams(location.search)
+ if(byId.get(params.get('section'))?.kind==='category')cat.value=params.get('section')
+ const line=byId.get(params.get('line'))
+ if(line?.kind==='group')ser.add(new Option(line.name,line.id))
+ if(line&&['group','series'].includes(line.kind))ser.value=line.id
  fillSizes()
  $('#filterButton').onclick=()=>$('#filterButton').setAttribute('aria-expanded',$('#advanced').classList.toggle('open'))
  form.oninput=e=>{if(e.target===cat)ser.value='';if([cat,ser].includes(e.target))fillSizes();filter()};form.onsubmit=e=>e.preventDefault();form.onreset=()=>setTimeout(()=>{fillSizes();filter()})

@@ -7,7 +7,7 @@ p.setDefaultTimeout(9000)
 p.on('pageerror',e=>errors.push(e.message))
 p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
 const go=id=>p.goto(root+id+'.html')
-for(const width of process.env.FAST?[1440]:[1440,390,320,360,430,768,1280,1920,1024]){
+for(const width of process.env.FAST?[Number(process.env.FAST_WIDTH)||1440]:[1440,390,320,360,430,768,1280,1920,1024]){
 await p.setViewportSize({width,height:width===1440?1000:880})
 for(const f of fs.readdirSync('docs').filter(x=>x.endsWith('.html'))){
 if(!['index','catalog','engineering','documents','parts','heaters','ksk','kalorifer-ksk-3-5','dn-no-19','vts-4-75-no-5','ducts','kppu-572x572','parts-ventilyatory','vts-6-28','spec','quote','filters','controls','recent','custom','production','projects','privacy','contacts'].includes(f.split('.')[0]))continue
@@ -45,7 +45,7 @@ assert.equal(fs.readFileSync(await pdf.path()).subarray(0,4).toString(),'%PDF')
 await go('recent')
 assert.match(await p.innerText('#recent'),/КСк 3-5/)
 await go('index')
-await p.click('.catalog');assert(await p.isVisible('#mega'));await p.keyboard.press('Escape');assert(!await p.isVisible('#mega'))
+await p.click('[data-panel=mega]:visible');assert(await p.isVisible('#mega'));await p.keyboard.press('Escape');assert(!await p.isVisible('#mega'))
 await p.click('#search input');await p.fill('#search input','K-S k')
 await p.click('#results a[href="ksk.html"]')
 await p.click('.product [data-add]')

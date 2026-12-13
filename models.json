@@ -16858,5 +16858,453 @@
    "Присоединительный размер, мм": "560x560",
    "Масса, кг": "232"
   }
+ },
+ {
+  "id": "rowen-14-46-2-5-5-5-3000",
+  "parent": "vts-14-46-no-2-5",
+  "name": "ВЦ 14-46 №2,5 · 5,5 кВт · 3000 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-2.5/5.5/3000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-2--9/",
+  "specs": {
+   "Мощность двигателя, кВт": "5,5",
+   "Частота вращения, об/мин": "3000",
+   "Расход воздуха, м³/ч": "4500",
+   "Максимальный напор, Па": "3500",
+   "Установочный диаметр, мм": "250",
+   "Присоединительный размер, мм": "175x175",
+   "Масса, кг": "49.5"
+  }
+ },
+ {
+  "id": "rowen-14-46-2-0-0-12-1500",
+  "parent": "vts-14-46-no-2",
+  "name": "ВЦ 14-46 №2 · 0,12 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-2.0/0.12/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-2-0/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,12",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "1000",
+   "Максимальный напор, Па": "400",
+   "Установочный диаметр, мм": "200",
+   "Присоединительный размер, мм": "140x140",
+   "Масса, кг": "13"
+  }
+ },
+ {
+  "id": "rowen-14-46-2-0-0-18-1500",
+  "parent": "vts-14-46-no-2",
+  "name": "ВЦ 14-46 №2 · 0,18 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-2.0/0.18/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-2--1/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,18",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "1200",
+   "Максимальный напор, Па": "550",
+   "Установочный диаметр, мм": "200",
+   "Присоединительный размер, мм": "140x140",
+   "Масса, кг": "14"
+  }
+ },
+ {
+  "id": "rowen-14-46-2-0-0-25-1500",
+  "parent": "vts-14-46-no-2",
+  "name": "ВЦ 14-46 №2 · 0,25 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-2.0/0.25/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-2--2/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,25",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "1500",
+   "Максимальный напор, Па": "630",
+   "Установочный диаметр, мм": "200",
+   "Присоединительный размер, мм": "140x140",
+   "Масса, кг": "15"
+  }
+ },
+ {
+  "id": "rowen-14-46-2-0-1-5-3000",
+  "parent": "vts-14-46-no-2",
+  "name": "ВЦ 14-46 №2 · 1,5 кВт · 3000 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-2.0/1.5/3000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-2--4/",
+  "specs": {
+   "Мощность двигателя, кВт": "1,5",
+   "Частота вращения, об/мин": "3000",
+   "Расход воздуха, м³/ч": "2500",
+   "Максимальный напор, Па": "1700",
+   "Установочный диаметр, мм": "200",
+   "Присоединительный размер, мм": "140x140",
+   "Масса, кг": "24"
+  }
+ },
+ {
+  "id": "rowen-14-46-2-0-2-2-3000",
+  "parent": "vts-14-46-no-2",
+  "name": "ВЦ 14-46 №2 · 2,2 кВт · 3000 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-2.0/2.2/3000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-2--5/",
+  "specs": {
+   "Мощность двигателя, кВт": "2,2",
+   "Частота вращения, об/мин": "3000",
+   "Расход воздуха, м³/ч": "3000",
+   "Максимальный напор, Па": "1800",
+   "Установочный диаметр, мм": "200",
+   "Присоединительный размер, мм": "140x140",
+   "Масса, кг": "28"
+  }
+ },
+ {
+  "id": "rowen-14-46-2-5-0-55-1500",
+  "parent": "vts-14-46-no-2-5",
+  "name": "ВЦ 14-46 №2,5 · 0,55 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-2.5/0.55/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-2-5/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,55",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "2600",
+   "Максимальный напор, Па": "800",
+   "Установочный диаметр, мм": "250",
+   "Присоединительный размер, мм": "175x175",
+   "Масса, кг": "22"
+  }
+ },
+ {
+  "id": "rowen-14-46-2-5-0-75-1500",
+  "parent": "vts-14-46-no-2-5",
+  "name": "ВЦ 14-46 №2,5 · 0,75 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-2.5/0.75/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-2--6/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,75",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "2700",
+   "Максимальный напор, Па": "900",
+   "Установочный диаметр, мм": "250",
+   "Присоединительный размер, мм": "175x175",
+   "Масса, кг": "23"
+  }
+ },
+ {
+  "id": "rowen-14-46-2-5-3-0-3000",
+  "parent": "vts-14-46-no-2-5",
+  "name": "ВЦ 14-46 №2,5 · 3 кВт · 3000 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-2.5/3.0/3000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-2--7/",
+  "specs": {
+   "Мощность двигателя, кВт": "3",
+   "Частота вращения, об/мин": "3000",
+   "Расход воздуха, м³/ч": "3800",
+   "Максимальный напор, Па": "2700",
+   "Установочный диаметр, мм": "250",
+   "Присоединительный размер, мм": "175x175",
+   "Масса, кг": "34"
+  }
+ },
+ {
+  "id": "rowen-14-46-2-5-4-0-3000",
+  "parent": "vts-14-46-no-2-5",
+  "name": "ВЦ 14-46 №2,5 · 4 кВт · 3000 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-2.5/4.0/3000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-2--8/",
+  "specs": {
+   "Мощность двигателя, кВт": "4",
+   "Частота вращения, об/мин": "3000",
+   "Расход воздуха, м³/ч": "4100",
+   "Максимальный напор, Па": "3000",
+   "Установочный диаметр, мм": "250",
+   "Присоединительный размер, мм": "175x175",
+   "Масса, кг": "43"
+  }
+ },
+ {
+  "id": "rowen-14-46-3-15-0-55-1000",
+  "parent": "vts-14-46-no-3-15",
+  "name": "ВЦ 14-46 №3,15 · 0,55 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-3.15/0.55/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-3--1/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,55",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "3000",
+   "Максимальный напор, Па": "630",
+   "Установочный диаметр, мм": "315",
+   "Присоединительный размер, мм": "221x221",
+   "Масса, кг": "30"
+  }
+ },
+ {
+  "id": "rowen-14-46-3-15-0-75-1000",
+  "parent": "vts-14-46-no-3-15",
+  "name": "ВЦ 14-46 №3,15 · 0,75 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-3.15/0.75/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-3--2/",
+  "specs": {
+   "Мощность двигателя, кВт": "0,75",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "3500",
+   "Максимальный напор, Па": "800",
+   "Установочный диаметр, мм": "315",
+   "Присоединительный размер, мм": "221x221",
+   "Масса, кг": "35"
+  }
+ },
+ {
+  "id": "rowen-14-46-3-15-1-5-1500",
+  "parent": "vts-14-46-no-3-15",
+  "name": "ВЦ 14-46 №3,15 · 1,5 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-3.15/1.5/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-3--3/",
+  "specs": {
+   "Мощность двигателя, кВт": "1,5",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "5000",
+   "Максимальный напор, Па": "1300",
+   "Установочный диаметр, мм": "315",
+   "Присоединительный размер, мм": "221x221",
+   "Масса, кг": "36.5"
+  }
+ },
+ {
+  "id": "rowen-14-46-3-15-2-2-1500",
+  "parent": "vts-14-46-no-3-15",
+  "name": "ВЦ 14-46 №3,15 · 2,2 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-3.15/2.2/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-3--4/",
+  "specs": {
+   "Мощность двигателя, кВт": "2,2",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "5500",
+   "Максимальный напор, Па": "1500",
+   "Установочный диаметр, мм": "315",
+   "Присоединительный размер, мм": "221x221",
+   "Масса, кг": "51.5"
+  }
+ },
+ {
+  "id": "rowen-14-46-4-0-1-5-1000",
+  "parent": "vts-14-46-no-4",
+  "name": "ВЦ 14-46 №4 · 1,5 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-4.0/1.5/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-4--2/",
+  "specs": {
+   "Мощность двигателя, кВт": "1,5",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "6500",
+   "Максимальный напор, Па": "1000",
+   "Установочный диаметр, мм": "400",
+   "Присоединительный размер, мм": "280x280",
+   "Масса, кг": "54.5"
+  }
+ },
+ {
+  "id": "rowen-14-46-4-0-2-2-1000",
+  "parent": "vts-14-46-no-4",
+  "name": "ВЦ 14-46 №4 · 2,2 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-4.0/2.2/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-4--3/",
+  "specs": {
+   "Мощность двигателя, кВт": "2,2",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "7500",
+   "Максимальный напор, Па": "1400",
+   "Установочный диаметр, мм": "400",
+   "Присоединительный размер, мм": "280x280",
+   "Масса, кг": "62.5"
+  }
+ },
+ {
+  "id": "rowen-14-46-4-0-4-0-1500",
+  "parent": "vts-14-46-no-4",
+  "name": "ВЦ 14-46 №4 · 4 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-4.0/4.0/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-4--5/",
+  "specs": {
+   "Мощность двигателя, кВт": "4",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "9000",
+   "Максимальный напор, Па": "1600",
+   "Установочный диаметр, мм": "400",
+   "Присоединительный размер, мм": "280x280",
+   "Масса, кг": "58.5"
+  }
+ },
+ {
+  "id": "rowen-14-46-4-0-5-5-1500",
+  "parent": "vts-14-46-no-4",
+  "name": "ВЦ 14-46 №4 · 5,5 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-4.0/5.5/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-4--6/",
+  "specs": {
+   "Мощность двигателя, кВт": "5,5",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "10000",
+   "Максимальный напор, Па": "1700",
+   "Установочный диаметр, мм": "400",
+   "Присоединительный размер, мм": "280x280",
+   "Масса, кг": "89"
+  }
+ },
+ {
+  "id": "rowen-14-46-4-0-7-5-1500",
+  "parent": "vts-14-46-no-4",
+  "name": "ВЦ 14-46 №4 · 7,5 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-4.0/7.5/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-4--7/",
+  "specs": {
+   "Мощность двигателя, кВт": "7,5",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "11000",
+   "Максимальный напор, Па": "2000",
+   "Установочный диаметр, мм": "400",
+   "Присоединительный размер, мм": "280x280",
+   "Масса, кг": "93.5"
+  }
+ },
+ {
+  "id": "rowen-14-46-5-0-11-0-1000",
+  "parent": "vts-14-46-no-5",
+  "name": "ВЦ 14-46 №5 · 11 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-5.0/11.0/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-5-0/",
+  "specs": {
+   "Мощность двигателя, кВт": "11",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "18000",
+   "Максимальный напор, Па": "2700",
+   "Установочный диаметр, мм": "500",
+   "Присоединительный размер, мм": "350x350",
+   "Масса, кг": "183"
+  }
+ },
+ {
+  "id": "rowen-14-46-5-0-15-0-1500",
+  "parent": "vts-14-46-no-5",
+  "name": "ВЦ 14-46 №5 · 15 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-5.0/15.0/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-5--1/",
+  "specs": {
+   "Мощность двигателя, кВт": "15",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "19000",
+   "Максимальный напор, Па": "3200",
+   "Установочный диаметр, мм": "500",
+   "Присоединительный размер, мм": "350x350",
+   "Масса, кг": "200"
+  }
+ },
+ {
+  "id": "rowen-14-46-5-0-18-5-1500",
+  "parent": "vts-14-46-no-5",
+  "name": "ВЦ 14-46 №5 · 18,5 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-5.0/18.5/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-5--2/",
+  "specs": {
+   "Мощность двигателя, кВт": "18,5",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "21000",
+   "Максимальный напор, Па": "3500",
+   "Установочный диаметр, мм": "500",
+   "Присоединительный размер, мм": "350x350",
+   "Масса, кг": "218"
+  }
+ },
+ {
+  "id": "rowen-14-46-5-0-22-0-1500",
+  "parent": "vts-14-46-no-5",
+  "name": "ВЦ 14-46 №5 · 22 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-5.0/22.0/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-5--3/",
+  "specs": {
+   "Мощность двигателя, кВт": "22",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "22000",
+   "Максимальный напор, Па": "3700",
+   "Установочный диаметр, мм": "500",
+   "Присоединительный размер, мм": "350x350",
+   "Масса, кг": "243"
+  }
+ },
+ {
+  "id": "rowen-14-46-5-0-30-0-1500",
+  "parent": "vts-14-46-no-5",
+  "name": "ВЦ 14-46 №5 · 30 кВт · 1500 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-5.0/30.0/1500",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-5--4/",
+  "specs": {
+   "Мощность двигателя, кВт": "30",
+   "Частота вращения, об/мин": "1500",
+   "Расход воздуха, м³/ч": "25000",
+   "Максимальный напор, Па": "4000",
+   "Установочный диаметр, мм": "500",
+   "Присоединительный размер, мм": "350x350",
+   "Масса, кг": "249"
+  }
+ },
+ {
+  "id": "rowen-14-46-5-0-4-0-1000",
+  "parent": "vts-14-46-no-5",
+  "name": "ВЦ 14-46 №5 · 4 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-5.0/4.0/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-5--5/",
+  "specs": {
+   "Мощность двигателя, кВт": "4",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "12500",
+   "Максимальный напор, Па": "1300",
+   "Установочный диаметр, мм": "500",
+   "Присоединительный размер, мм": "350x350",
+   "Масса, кг": "111"
+  }
+ },
+ {
+  "id": "rowen-14-46-5-0-5-5-1000",
+  "parent": "vts-14-46-no-5",
+  "name": "ВЦ 14-46 №5 · 5,5 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-5.0/5.5/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-5--6/",
+  "specs": {
+   "Мощность двигателя, кВт": "5,5",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "14000",
+   "Максимальный напор, Па": "1750",
+   "Установочный диаметр, мм": "500",
+   "Присоединительный размер, мм": "350x350",
+   "Масса, кг": "130"
+  }
+ },
+ {
+  "id": "rowen-14-46-5-0-7-5-1000",
+  "parent": "vts-14-46-no-5",
+  "name": "ВЦ 14-46 №5 · 7,5 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-5.0/7.5/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-5--7/",
+  "specs": {
+   "Мощность двигателя, кВт": "7,5",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "15000",
+   "Максимальный напор, Па": "2000",
+   "Установочный диаметр, мм": "500",
+   "Присоединительный размер, мм": "350x350",
+   "Масса, кг": "147"
+  }
+ },
+ {
+  "id": "rowen-14-46-6-3-11-0-1000",
+  "parent": "vts-14-46-no-6-3",
+  "name": "ВЦ 14-46 №6,3 · 11 кВт · 1000 об/мин РОВЕН",
+  "sku": "ВЦ 14-46-6.3/11.0/1000",
+  "source": "https://ventarm.ru/ventiljatory-promyshlennye/radialnye-ventilyatory/radialnye-ventilyatory-srednego-davleniya/ventilyator-radialnyj-srednego-davleniya-roven-vc-14-46-6-3/",
+  "specs": {
+   "Мощность двигателя, кВт": "11",
+   "Частота вращения, об/мин": "1000",
+   "Расход воздуха, м³/ч": "25000",
+   "Максимальный напор, Па": "2100",
+   "Установочный диаметр, мм": "630",
+   "Присоединительный размер, мм": "441x441",
+   "Масса, кг": "240"
+  }
  }
 ]

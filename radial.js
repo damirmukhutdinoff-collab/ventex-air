@@ -20,8 +20,8 @@ export function selection(x,groups,variants){
  const models=variants.length?variants:groups.flatMap(kids).filter(y=>y.specs)
  const ref=x.ref||lineage(x).at(-1).ref
  const vr=x.id.startsWith('vr-80-75')
- return `<div class="pressure">${gallery(x)}<div>${groups.length?row(x):''}<p>${x.kind==='part'?x.detail:'Укажите расход воздуха и давление в рабочей точке, температуру среды и положение корпуса.'}</p><a class="btn" href="quote.html?item=${x.id}">Запросить КП</a>${actions(x)}${ref?`<p><a href="${ref}">Типоразмеры у производителя ↗</a></p>`:''}${vr&&x.kind==='size'?a('wheel-'+x.id,'Подобрать рабочее колесо →'):''}</div></div>`+(models.length?'<h2>Исполнения по типоразмерам</h2>'+table([['Маркировка','Расход, м³/ч',vr?'Макс. напор, Па':'Давление, Па','кВт','об/мин','Масса, кг'],...models.map(y=>{
+ return `<div class="pressure">${gallery(x)}<div>${groups.length?row(x):''}<p>${x.kind==='part'?x.detail:'Укажите расход воздуха и давление в рабочей точке, температуру среды и положение корпуса.'}</p><a class="btn" href="quote.html?item=${x.id}">Запросить КП</a>${actions(x)}${ref?`<p><a href="${ref}">Типоразмеры у производителя ↗</a></p>`:''}${vr&&x.kind==='size'?a('wheel-'+x.id,'Подобрать рабочее колесо →'):''}</div></div>`+(models.length?'<h2>Исполнения по типоразмерам</h2>'+table([['Маркировка','Расход, м³/ч',vr?'Макс. напор, Па':'Давление или макс. напор, Па','кВт','об/мин','Масса, кг'],...models.map(y=>{
  const [flow,p,w,m]=metrics(y)
- return [a(y.id,vr?y.sku:y.name),flow||'—',p||y.specs['Максимальный напор, Па']||'—',w||'—',Object.entries(y.specs).find(([k])=>k.includes('об/мин'))?.[1]||'—',m||'—']
+ return [a(y.id,y.id.startsWith('rowen-')?y.sku:y.name),flow||'—',p||(y.specs['Максимальный напор, Па']?'макс. '+y.specs['Максимальный напор, Па']:'—'),w||'—',Object.entries(y.specs).find(([k])=>k.includes('об/мин'))?.[1]||'—',m||'—']
  })])+'<p>Расход и давление могут относиться к разным режимам. Сверьте рабочую точку с аэродинамической кривой. Источник указан в карточке исполнения.</p>':'<p>Параметры двигателя и рабочую кривую уточняем при подборе.</p>')
 }

@@ -4,7 +4,7 @@ const arrow=I('ArrowRight')
 const go=(id,l,c='')=>a(id,l+arrow,'btn '+c)
 export function top(brand,tel){
 const tools=[['compare','ChartNoAxesColumn','Сравнение'],['fav','Heart','Избранное'],['spec','ClipboardList','Спецификация']]
-const links=['production','engineering','documents','export','about','contacts'].map(k=>a(k,{about:'О компании',documents:'Документация'}[k]||menu[k])).join('')
+const links=['production','engineering','documents','export','service','about','contacts'].map(k=>a(k,{about:'О компании',documents:'Документация'}[k]||menu[k])).join('')
 return `<a href="#content" class="skip">К содержанию</a><header><div class="strip"><div class="wrap"><span>${I('MapPin')} Алматы, ул. Емцова, 26А</span><div>${a('dealers','Дилерам')}${a('export','Экспорт')}${a('delivery','Доставка')}${tel}</div></div></div>
 <div class="wrap row">${brand}<div id="search">${I('Search')}<input type="search" aria-label="Поиск по каталогу" placeholder="Поиск по модели, артикулу…" aria-controls="results"><div id="results" hidden></div></div>
 <div class="utilities">${tools.map(([k,i,l])=>`<a href="${k}.html" title="${l}" aria-label="${l}">${I(i)}<b data-count="${k}" hidden></b></a>`).join('')}</div>

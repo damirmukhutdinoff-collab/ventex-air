@@ -10,7 +10,7 @@ let timer
 function sync(){
  for(const k of ['fav','compare']){
  const list=state[k].map(find).filter(Boolean)
- if($('#'+k))$('#'+k).innerHTML=!list.length?'<p>Добавьте оборудование из каталога.</p>':k==='fav'?grid(list):table([['Параметр',...list.map(x=>link(x.id,x.name)+actions(x))],['Категория',...list.map(x=>categories[x.i].name)],['Описание',...list.map(x=>x.desc)],['Для расчёта',...list.map(x=>categories[x.i].fields.join(', '))],...[...new Set(list.flatMap(x=>Object.keys(x.specs||{})))].map(key=>[key,...list.map(x=>x.specs?.[key]??'—')])])
+ if($('#'+k))$('#'+k).innerHTML=!list.length?'<p>Добавьте оборудование из каталога.</p>':k==='fav'?grid(list):table([['Параметр',...list.map(x=>link(x.id,x.name)+actions(x)+'<a href="quote.html?item='+x.id+'">Запросить КП →</a>')],['Категория',...list.map(x=>categories[x.i].name)],['Описание',...list.map(x=>x.desc)],['Для расчёта',...list.map(x=>categories[x.i].fields.join(', '))],...[...new Set(list.flatMap(x=>Object.keys(x.specs||{})))].map(key=>[key,...list.map(x=>x.specs?.[key]??'—')])])
  }
  for(const k of ['fav','compare'])for(const b of all('[data-'+k+']'))b.setAttribute('aria-pressed',state[k].includes(b.dataset[k]))
 }
