@@ -13,12 +13,12 @@ for(const b of all('[data-panel]'))b.onclick=()=>{
  if(open){p.hidden=false;p.querySelector('input')?.focus()}
 }
 const norm=v=>v.toLowerCase().replace(/ё/g,'е').replace(/[a-z]/g,l=>'абцдефгхийклмнопкрстуввхыз'['abcdefghijklmnopqrstuvwxyz'.indexOf(l)]).replace(/[^а-я0-9]/g,'')
-const matches=(x,v)=>[x.name,x.id,x.desc,...x.types||[],...Object.entries(x.specs||{}).flat(),x.parent?'калорифер '+x.name:''].some(t=>norm(String(t)).includes(norm(v)))
+const matches=(x,v)=>(series.includes(x)&&/^\d+$/.test(norm(v).replace(/^калорифер/,"").slice(norm(x.name).length))&&norm(v).replace(/^калорифер/,"").startsWith(norm(x.name)))||[x.name,x.id,x.desc,...x.types||[],...Object.entries(x.specs||{}).flat(),x.parent?'калорифер '+x.name:''].some(t=>norm(String(t)).includes(norm(v)))
 const none='Совпадений нет. Проверьте маркировку или '+link('quote','запросите подбор')+'.'
 const search=$('#search input')
 search.oninput=()=>$('#results').innerHTML=[categories,items.filter(x=>x.parent)].map((group,i)=>{
 const a=group.filter(x=>matches(x,search.value))
-return a.length?'<h3>'+['Категории','Серии и модели'][i]+'</h3><div class="links">'+a.map(x=>link(x.id,photo(x)+x.name)).join('')+'</div>':''
+return a.length?'<h3>'+['Категории','Серии и модели'][i]+'</h3><div class="links">'+a.map(x=>link(x.id,photo(x)+(series.includes(x)?'Серия ':'')+x.name)).join('')+'</div>':''
 }).join('')||none
 search.oninput()
 if($('#next')){
@@ -54,6 +54,10 @@ else{
 const t=$('#toast');t.hidden=false;t.innerHTML=msg+' · '+link(k==='add'?'spec':k,({fav:'Избранное',compare:'Сравнение',add:'Спецификация'})[k]+' →')
 clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,4200)
 })
+if($('#zoom')){
+ $('#zoom').onclick=()=>$('dialog').showModal()
+ $('#dismiss').onclick=()=>$('dialog').close()
+}
 if($('#type')){
  const s=$('#type'),a=$('#request'),base=a.href
  s.onchange=()=>a.href=base+'&type='+encodeURIComponent(s.value);s.onchange()
@@ -70,10 +74,11 @@ const render=()=>{
 q.oninput=s.onchange=$('#filter').onchange=render
 b.onclick=()=>{rows=!rows;b.innerHTML=rows?I('LayoutGrid')+' Карточки':I('Table2')+' Таблица';render()}
 }
-if($('#doc'))$('#doc').oninput=$('#ds').onchange=()=>{
+if($('#doc'))$('#doc').oninput=$('#ds').onchange=$('#kind').onchange=()=>{
  let count=0
  all('#docs a').forEach((a,i)=>{
- a.hidden=!!(i&&$('#ds').value)||![categories[i],...i?[]:series].some(x=>matches(x,$('#doc').value))
+ const general=i===categories.length
+ a.hidden=!!($('#kind').value&&!a.textContent.includes($('#kind').value))||(!general&&!!(i&&$('#ds').value))||!(norm(a.textContent).includes(norm($('#doc').value))||(!general&&[categories[i],...i?[]:series].some(x=>matches(x,$('#doc').value))))
  if(!a.hidden)count++
  })
  $('output').textContent=count?'':'Документы не найдены'

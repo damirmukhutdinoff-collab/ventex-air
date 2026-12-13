@@ -8,9 +8,10 @@ export function save(){
  if($('#summary'))$('#summary').innerHTML=lines.length?link('spec','В заявку войдёт спецификация ('+lines.length+'). Проверить состав →'):''
 }
 export function add(x){
- const found=lines.find(y=>y.id===x.id)
+ const type=$('#type')&&location.pathname.endsWith('/'+x.id+'.html')?$('#type').value:''
+ const found=lines.find(y=>y.id===x.id&&(x.parent||y.mark===type))
  if(found)found.qty=Math.min(99999,found.qty+1)
- else lines.push({id:x.id,name:categories[x.i].name,mark:x.parent?x.name:'',qty:1,note:''})
+ else lines.push({id:x.id,name:categories[x.i].name,mark:x.parent?x.name:type,qty:1,note:''})
  save()
 }
 const columns=['№','Наименование','Маркировка','Кол-во','Ед.','Комментарий']
