@@ -174,3 +174,7 @@ td,th{padding:10px}
 .slider a svg{width:16px}
 @media(max-width:760px){.visual{width:100%;right:0;top:0;height:min(60vw,310px)}}
 #filter{max-width:min(240px,100%)}
+#zoom{width:100%;cursor:zoom-in}
+dialog{border:0;border-radius:10px;margin:auto;padding:16px}
+dialog::backdrop{background:#081e39a6}
+dialog img{display:block;width:min(76vw,650px);height:66vh}
