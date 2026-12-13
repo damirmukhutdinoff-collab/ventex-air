@@ -1,0 +1,41 @@
+name: VENTEX site checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '19 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - name: Dependency advisories
+        run: npm audit --audit-level=low
+      - name: Pages, links and metadata
+        if: ${{ !cancelled() }}
+        run: npm run build && npm run check
+      - name: Russian text and product consistency
+        if: ${{ !cancelled() }}
+        run: node monitor.js
+      - name: Published site
+        if: ${{ !cancelled() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+        run: node monitor.js --live
+      - name: Chromium user journeys
+        if: ${{ !cancelled() }}
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 -d docs >/tmp/ventex.log 2>&1 &
+          trap 'kill $!' EXIT
+          CHROME="$(command -v google-chrome)" node qa.cjs
