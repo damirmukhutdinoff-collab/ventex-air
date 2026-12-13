@@ -21,6 +21,17 @@ if([390,1440].includes(width)&&['index.html','engineering.html','catalog.html','
 }
 console.log(width,errors)
 }
+await go('ducts')
+for(const [i,n] of ['400','250','1200','0.8'].entries())await p.locator('#duct input').nth(i).fill(n)
+await p.click('#duct button')
+assert.match(await p.innerText('#duct output'),/0,1 м²/)
+await p.click('#duct a')
+assert.match(await p.inputValue('textarea'),/400 × 250/)
+await go('kalorifer-ksk-3-5')
+const [pdf]=await Promise.all([p.waitForEvent('download'),p.click('a[download][href$=".pdf"]')])
+assert.equal(fs.readFileSync(await pdf.path()).subarray(0,4).toString(),'%PDF')
+await go('recent')
+assert.match(await p.innerText('#recent'),/КСк 3-5/)
 await go('index')
 await p.click('#next');assert.equal(await p.getAttribute('.slider a','href'),'fans.html')
 await p.click('[data-panel=search]');await p.fill('#search input','K-S k')
